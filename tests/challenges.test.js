@@ -188,7 +188,62 @@ test("Marquee Matchups UI exposes four fictional segments and a zero-spend draft
   d.querySelector("header button").click();
   await wait(() => d.querySelectorAll(".segment").length === 4);
   assert.match(d.body.textContent, /Fictional/);
+  d.querySelector(".groupPlanner button").click();
+  await wait(() => d.querySelectorAll(".squad").length === 4);
+  assert.equal(d.querySelectorAll(".squad .row").length, 44);
+  assert.match(
+    d.querySelector(".groupResult").textContent,
+    /Optimal within the model/,
+  );
+  assert.match(
+    d.querySelector(".groupResult").textContent,
+    /Unverified in game/,
+  );
+
   d.querySelector(".segment button").click();
-  await wait(() => d.body.textContent.includes("0 additional coins"));
+  await wait(() =>
+    d.querySelector(".segment").textContent.includes("0 additional coins"),
+  );
   assert.match(d.body.textContent, /Chemistry and formation unchecked/);
+});
+
+test("one-file physical inventory merge and persisted solve-all respect both lock layers", async (t) => {
+  const start = await setup(t);
+  const { api } = await start();
+  const csv =
+    "id,name,position,league,rating,price,itemScore,source,club,nation,rarity,quality,alternates,chemType,identity\n1,Fictional,ST,Demo,80,500,,Practice,West,North,Hero,Gold,CM,hero,first";
+  await api("catalog", { csv });
+  const group = await api("challenges/manual", {
+    id: "four",
+    name: "Practice",
+    challenges: Array.from({ length: 4 }, (_, i) => ({
+      id: "c" + i,
+      name: "Part " + i,
+      size: 1,
+      slots: ["CM"],
+      rules: [{ field: "chemistry", op: "exact", value: 3 }],
+    })),
+  });
+  const body = { groupId: group.id };
+  const rows =
+    "id,copy,tradeable,locked\n1,a,false,false\n1,b,false,false\n1,c,false,false\n1,d,true,true";
+  await api("challenges/copies", { csv: rows + "\n2,bad,true,false" }, 400);
+  await api("challenges/copies", { csv: rows });
+  await api("challenges/copies", {
+    csv: rows.replace("true,true", "true,false"),
+  });
+  assert.equal((await api("challenges/solve-all", body)).status, "no-match");
+  await api("challenges/copies", { csv: rows + "\n1,e,false,false" });
+  const { api: next } = await start();
+  const r = await next("challenges/solve-all", body);
+  assert.equal(r.status, "optimal");
+  assert.deepEqual(r.squads.map((s) => s.items[0].copy).sort(), [
+    "a",
+    "b",
+    "c",
+    "e",
+  ]);
+  await next("import?catalog=fc27", { csv: "id,locked\n1,true" });
+  await next("challenges/copies", { csv: rows });
+  assert.equal((await next("challenges/solve-all", body)).status, "no-match");
 });

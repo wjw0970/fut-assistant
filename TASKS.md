@@ -34,3 +34,6 @@
 - [x] Link physical inventory copies, preserve locks and minimize draft purchase costs under supported conditions.
 - [x] Run offline tests and smoke-test the cached Marquee Matchups interface.
 - [ ] Verify formation and chemistry rules and optimize all segments without reusing inventory copies.
+- [x] Implement four-squad search, physical reservations, copy CSV merge and FC 27 chemistry fixtures.
+- [x] Test full workflow and replay private cached rule shapes offline with synthetic inventory.
+- [ ] Verify real inventory results, weekly formation slots, rounding and special chemistry exceptions in game.

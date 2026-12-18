@@ -1,4 +1,6 @@
-# Challenge planning
+# Individual challenge planning
+
+For four-squad planning, see [Phase 6](PHASE6.md). The standalone Solve Challenge action retains the following Phase 5 semantics.
 
 ## Data source and limits
 

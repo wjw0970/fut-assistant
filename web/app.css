@@ -372,3 +372,36 @@ header button {
   width: 18px;
   height: 18px;
 }
+.shapeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 16px;
+}
+.shapeGrid input,
+.shapeGrid select {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.shapeGrid input {
+  font-variant-numeric: tabular-nums;
+}
+.groupResult {
+  border-top: 1px solid #33505b;
+  padding-top: 16px;
+  margin-top: 20px;
+}
+.squad {
+  background: #0b1721;
+  border: 1px solid #29425a;
+  border-radius: 12px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.squad p {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.squad h4 {
+  margin: 20px 0 8px;
+}

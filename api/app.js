@@ -93,6 +93,12 @@ export function createApp(file) {
     save,
     () => list(imported, realClub),
     () => list(demo, club),
+    (ids) => {
+      const next = { ...realClub };
+      for (const id of ids) next[id] ??= false;
+      save(realFile, next);
+      realClub = next;
+    },
   );
   app.use("/api", (req, res, next) => {
     check([undefined, "demo", "fc27"].includes(req.query.catalog));

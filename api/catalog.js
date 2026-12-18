@@ -1,3 +1,4 @@
+import { positions, specialTypes } from "./chemistry.js";
 import { parse } from "csv-parse/sync";
 import { check } from "./core.js";
 const header = "id,name,position,league,rating,price,itemScore,source";
@@ -18,7 +19,9 @@ export function mergeCatalog(csv, current) {
   const extended = header + ",club,nation,rarity,quality";
   check(
     rows.length &&
-      [header, extended].some((h) => fields === JSON.stringify(h.split(","))),
+      [header, extended, extended + ",alternates,chemType,identity"].some(
+        (h) => fields === JSON.stringify(h.split(",")),
+      ),
     "Expected " + header + " and player rows",
   );
   const cards = new Map(current.map((p) => [p.id, p])),
@@ -38,6 +41,9 @@ export function mergeCatalog(csv, current) {
       nation,
       rarity,
       quality,
+      alternateText,
+      chemType,
+      identity,
     ],
   ] of rows.entries()) {
     const id = Number(key);
@@ -68,6 +74,15 @@ export function mergeCatalog(csv, current) {
           ["Gold", "Silver", "Bronze"].includes(quality),
         "Invalid challenge metadata",
       );
+    const alternates = alternateText?.split("|").filter(Boolean);
+    if (alternates)
+      check(
+        alternates.every((x) => positions.includes(x)) &&
+          specialTypes.includes(chemType) &&
+          identity &&
+          identity.length <= 100,
+        "Invalid alternate positions, chemistry type or identity",
+      );
     seen.add(id);
     cards.set(id, {
       id,
@@ -78,6 +93,7 @@ export function mergeCatalog(csv, current) {
       price: +price,
       itemScore: itemScore ? +itemScore : null,
       source,
+      ...(alternates ? { alternates, chemType, identity } : {}),
       ...(club === undefined ? {} : { club, nation, rarity, quality }),
     });
   }

@@ -1,3 +1,4 @@
+import { positions, specialTypes } from "./chemistry.js";
 import { check, estimate } from "./core.js";
 const dimensions = [
   "club",
@@ -56,6 +57,10 @@ export function manualGroup(input) {
           number(c.size, 11) &&
           c.size > 0 &&
           (!c.formation || label(c.formation)) &&
+          (c.slots === undefined ||
+            (Array.isArray(c.slots) &&
+              c.slots.length === c.size &&
+              c.slots.every((x) => positions.includes(x)))) &&
           Array.isArray(c.rules) &&
           c.rules.length <= 32,
         "Check unique segment IDs, size 1–11, formation and rules",
@@ -89,6 +94,7 @@ export function manualGroup(input) {
       return {
         ...meta,
         size: c.size,
+        slots: c.slots,
         formation: c.formation || null,
         rules: c.rules,
         unparsed: [],
@@ -230,6 +236,16 @@ export function inventory(players, links, catalog) {
     check(!l.quality || levels.includes(l.quality));
     for (const k of ["nation", "club", "rarity", "identity"])
       check(l[k] === undefined || label(l[k]));
+    check(
+      l.alternates === undefined ||
+        (Array.isArray(l.alternates) &&
+          l.alternates.every((x) => positions.includes(x))),
+      "Invalid alternate positions",
+    );
+    check(
+      l.chemType === undefined || specialTypes.includes(l.chemType),
+      "Unsupported chemistry type",
+    );
     linked.add(base.id);
     return {
       ...base,
@@ -239,16 +255,18 @@ export function inventory(players, links, catalog) {
       quality: l.quality || base.quality,
       rarity: l.rarity || base.rarity,
       copy: l.copy,
+      alternates: l.alternates ?? base.alternates,
+      chemType: l.chemType ?? base.chemType,
       tradeable: l.tradeable,
       locked: base.locked || l.locked,
-      identity: l.identity,
+      identity: l.identity || base.identity,
       providerId: l.providerId,
     };
   });
   return [...players.filter((p) => !linked.has(p.id)), ...result];
 }
 
-function measure(rule, squad) {
+export function measure(rule, squad) {
   if (rule.field === "rating") return estimate(squad.map((p) => p.rating));
   const values = squad.map((p) => p[rule.field]);
   if (rule.mode === "distinct") return new Set(values).size;

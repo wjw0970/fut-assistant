@@ -25,6 +25,7 @@
     {
       "id": "east",
       "name": "Eastern rivals",
+      "formation": "4-4-2",
       "size": 11,
       "rules": [
         { "field": "league", "mode": "distinct", "op": "exact", "value": 5 }
@@ -33,6 +34,7 @@
     {
       "id": "west",
       "name": "Western final",
+      "formation": "4-3-3",
       "size": 11,
       "rules": [
         { "field": "rating", "op": "min", "value": 75 },

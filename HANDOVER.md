@@ -1,18 +1,20 @@
-# Technical handover · Phase 5
+# Technical handover · Phase 6
 
-**18 December 2026.** Individual Challenge SBC planning is available. Automatic completion of an entire weekly group remains open.
+**18 December 2026 · Four-squad solver implemented. Personal squad validation pending.**
 
-## Verified
+The app now optimizes one four-part group over shared physical inventory. Owned items cost zero incremental coins. Optional imports supply estimated purchase prices. Locks, duplicate copies, tradeability, formation eligibility and requirement checks are modeled. The UI distinguishes optimal, feasible, incomplete and no-match outcomes. All are local model results.
 
-- The private DataFluxor list snapshot contained 47 active groups. List and detail both returned four Marquee Matchups segments, reward information and expiry. All 23 matchup text lines were recognized. No formation or squad size was supplied for those segments.
-- React displays cached, manually imported and fictional groups separately. The Express API validates manual requirements and copy links. Python reads SQLite locally. The planner excludes locks, tracks tradeability and minimizes incremental catalog spend within its search bound.
-- A production build and 20 local tests passed (6 Python, 14 Node). Tests covered cache reuse and budget enforcement, exact card lookup, unsupported conditions, copy locks, expired groups, purchase selection and the four-segment fictional UI. A running-app jsdom check verified the real cached matchup screen, including all four required size controls.
-- Phase 5 used two of ten allowed provider requests. Approximately 991 free requests remain assuming the prior estimate of 993 and no outside usage. No balance call, full player download, subscription or EA access.
+## Evidence
 
-## Limits and next decision
+- Production build and 27 local tests passed (6 Python and 21 Node). Coverage includes standard and special chemistry, alternate slots, locks, repeated purchases, copy persistence, bounded outcomes and a 44-item jsdom workflow.
+- In a synthetic allocation test, assigning the flexible owned card to a later squad reduced estimated spending from 900 to 200 coins. The limited search returned feasible and the completed search proved 200 optimal in that model.
+- A private offline replay used all 23 cached matchup requirements, fictional players and assumed 4-4-2 slots. It found a modeled zero-cost plan in 8 ms. Dedicated practice took 7 ms. A deliberately difficult 500-item synthetic case stopped at 1,201 ms without a draft. These are single local observations.
+- No Phase 6 DataFluxor calls, live player downloads, EA account access, purchases or submissions. The previous balance estimate was about 991 requests, unconfirmed.
 
-There is no documented personal inventory endpoint in the reviewed provider schema. Bring authorized inventory files. Drafts use approximate rating rules and literal metadata. Chemistry and formation remain unchecked. Missing rules can block planning. Cross-segment reuse is possible, so a zero-spend fictional draft is not evidence of a valid real group solution.
+## What remains
 
-Prioritize a group-wide planner with physical copy reservation and independently validated formation and chemistry examples. Keep market lookups selective. The public repository contains synthetic fixtures only.
+There was no imported personal club available. The cached provider snapshot omitted formation slots. No real-world compliance or savings are established. EA confirms the FC 27 ICON and Hero changes. Standard thresholds are community corroborated. Rating rounding, special promotions, affiliations and in-game eligibility require further verification. The planner deliberately uses in-position players only. The bounded search can miss feasible or cheaper results.
 
-See [challenge contracts and sources](CHALLENGES.md), [architecture](ARCHITECTURE.md), [rule evidence](RESEARCH.md) and [tasks](TASKS.md).
+Next, compare a reviewed local inventory and the four actual formations with in-game results. Prioritize copy reconciliation and difficult search cases before broader acquisition.
+
+See [Phase 6 evidence, inventory format and limits](PHASE6.md), [architecture](ARCHITECTURE.md) and [test suite](tests/).

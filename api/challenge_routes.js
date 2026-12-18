@@ -1,9 +1,39 @@
+import { parse } from "csv-parse/sync";
+import { solveGroup, practice } from "./group.js";
 import { execFile } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { manualGroup, liveGroup, inventory, plan } from "./challenges.js";
 import { check } from "./core.js";
 
-export function challenges(app, file, save, club, demo) {
+function parseCopies(csv) {
+  check(typeof csv === "string", "Expected inventory CSV");
+  let rows;
+  try {
+    rows = parse(csv, { bom: true, trim: true, skip_empty_lines: true });
+  } catch {
+    check(false, "Malformed inventory CSV");
+  }
+  check(
+    JSON.stringify(rows.shift()) === '["id","copy","tradeable","locked"]',
+    "Expected id,copy,tradeable,locked",
+  );
+  return rows.map(([id, copy, tradeable, locked]) => {
+    check(
+      /^[1-9]\d*$/.test(id) &&
+        ["true", "false"].includes(tradeable) &&
+        ["true", "false"].includes(locked),
+      "Invalid ID or boolean",
+    );
+    return {
+      localId: Number(id),
+      copy,
+      tradeable: tradeable === "true",
+      locked: locked === "true",
+    };
+  });
+}
+
+export function challenges(app, file, save, club, demo, addOwned) {
   const read = (suffix, otherwise) =>
     existsSync(file + suffix)
       ? JSON.parse(readFileSync(file + suffix))
@@ -89,6 +119,36 @@ export function challenges(app, file, save, club, demo) {
     }),
   );
   app.post(
+    "/api/challenges/copies",
+    wrap(async (req, res) => {
+      const rows = parseCopies(req.body.csv);
+      const existing = new Map(read(".links", []).map((x) => [x.copy, x]));
+      const catalog = new Map(club().map((x) => [x.id, x]));
+      check(
+        rows.length && new Set(rows.map((x) => x.copy)).size === rows.length,
+        "Empty or duplicate copy IDs",
+      );
+      for (const row of rows) {
+        const old = existing.get(row.copy);
+        check(!old || old.localId === row.localId, "Copy already linked");
+        check(
+          catalog.has(row.localId) && /^[a-zA-Z0-9_-]{1,64}$/.test(row.copy),
+          "Unknown catalog ID or invalid copy",
+        );
+        existing.set(row.copy, {
+          ...old,
+          ...row,
+          locked: Boolean(old?.locked || row.locked),
+        });
+      }
+      check(existing.size <= 500, "Maximum 500 linked copies");
+      // Stage metadata first. A new copy remains inactive until its card is owned.
+      save(file + ".links", [...existing.values()]);
+      addOwned(rows.map((x) => x.localId));
+      res.json({ copies: existing.size });
+    }),
+  );
+  app.post(
     "/api/challenges/links",
     wrap(async (req, res) => {
       const { items } = req.body;
@@ -125,6 +185,29 @@ export function challenges(app, file, save, club, demo) {
       await pool(links);
       save(file + ".links", links);
       res.json({ copies: links.length });
+    }),
+  );
+  app.post(
+    "/api/challenges/solve-all",
+    wrap(async (req, res) => {
+      const { groupId, slots, buy } = req.body;
+      const group = (await groups()).groups.find((g) => g.id === groupId);
+      check(group, "Unknown group");
+      check(
+        ![group, ...group.challenges].some(
+          (x) => x.expiresAt && Date.parse(x.expiresAt) <= Date.now(),
+        ),
+        "Challenge expired",
+      );
+      const players =
+        group.id === "fixture"
+          ? practice(group)
+          : await pool(read(".links", []));
+      check(
+        players.length,
+        "No FC 27 inventory. Import a catalog and ownership CSV first.",
+      );
+      res.json(solveGroup(group, players, { slots, buy }));
     }),
   );
   app.post(

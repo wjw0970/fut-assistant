@@ -11,3 +11,7 @@ The web server cannot start a sync. No API keys are stored in SQLite. See [sync 
 ## Phase 5
 
 api/challenge_source.py reads the private SQLite list snapshot and exact provider IDs. Express invokes it locally. GET /api/challenges combines provider groups, manual definitions and a fictional fixture. POST /api/challenges/manual and /links under the same prefix store separate .manual and .links files next to club.json. POST /api/challenges/solve resolves the current group and inventory server-side. The planner returns a provisional single-segment result with cost, exclusions and warnings. See [challenge semantics](CHALLENGES.md).
+
+## Phase 6
+
+The group route uses the same local imported club and copy links as the single planner. api/group.js runs synchronous bounded branch-and-bound over four squads. api/chemistry.js evaluates eligible assignments. POST /api/challenges/copies merges reviewed copy CSV metadata before adding ownership. No provider calls are made by either route. See [model and limits](PHASE6.md).

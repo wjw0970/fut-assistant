@@ -2,11 +2,11 @@
 
 Local, single-user squad planner. This project is not endorsed by or affiliated with EA or its licensors.
 
-## Phase 5 · Daily and weekly SBC planning
+## Phase 6 · Solve all four Marquee Matchups
 
-Open **Challenges** in the header. Marquee Matchups is the primary workflow. Select a segment, confirm missing squad size from the game and choose **Solve Challenge**. The planner starts with unlocked owned cards and optionally considers purchases at imported prices. Drafts never submit or consume cards. Chemistry, formation and official compliance remain unverified.
+Open **Challenges**, select a group, confirm the slots and choose **Solve All Challenges**. The bounded planner shares one inventory across the four squads, protects locked copies and minimizes modeled purchases. The UI reports cost, purchases, player chemistry, squad rating, requirement checks and proof status. Real-world compliance remains unverified. No transactions or submissions occur.
 
-A fictional four-segment group is available offline. Authorized snapshots, manual groups and fictional practice are labeled separately. See [challenge setup, inventory links and constraints](CHALLENGES.md).
+Start with the fictional practice group or use [the inventory and solver guide](PHASE6.md) for your local files. [Individual challenges](CHALLENGES.md) remain available. They run independently.
 
 ## Local setup
 
