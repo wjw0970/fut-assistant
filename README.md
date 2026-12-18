@@ -2,7 +2,13 @@
 
 Local, single-user squad planner. This project is not endorsed by or affiliated with EA or its licensors.
 
-## Phase 4 pilot
+## Phase 5 · Daily and weekly SBC planning
+
+Open **Challenges** in the header. Marquee Matchups is the primary workflow. Select a segment, confirm missing squad size from the game and choose **Solve Challenge**. The planner starts with unlocked owned cards and optionally considers purchases at imported prices. Drafts never submit or consume cards. Chemistry, formation and official compliance remain unverified.
+
+A fictional four-segment group is available offline. Authorized snapshots, manual groups and fictional practice are labeled separately. See [challenge setup, inventory links and constraints](CHALLENGES.md).
+
+## Local setup
 
 Run locally with Node.js 22, npm and Python 3.11 or newer. No account or API key is needed for the demo or automated tests. This repository ships source code and synthetic fixtures only. Private club files, provider responses and third-party player datasets are excluded. The app binds to loopback and is intended for one local user.
 

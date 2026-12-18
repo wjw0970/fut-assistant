@@ -65,3 +65,26 @@ class LocalStore(unittest.TestCase):
             store.page(self.db,{},send)
         self.assertGreater(self.db.execute('SELECT blocked-started FROM requests').fetchone()[0],119)
         send.assert_called_once()
+
+    def test_sbc_snapshot_cache_and_separate_budget(self):
+        from api import challenge_source as source
+        self.assertEqual(source.snapshot(self.db)['groups'],[])
+        data=dict(sbcs=[dict(id=1,name="Fictional")],total=1)
+        send=Mock(return_value=dict(status=200,data=data))
+        for _ in range(2):
+            store.page(self.db,source.QUERY,send)
+        send.assert_called_once()
+        self.assertEqual(source.snapshot(self.db)['groups'],data['sbcs'])
+        with self.db:
+            self.db.executemany("INSERT INTO requests(started,query) VALUES(1,'sbcs?')",[()]*9)
+        with self.assertRaisesRegex(ValueError,'budget'):
+            store.reserve(self.db,'sbcs/1')
+        self.assertEqual(store.search(self.db,'',0)['remaining'],989)
+
+    def test_link_lookup_is_exact_and_local(self):
+        from api import challenge_source as source
+        store.apply_page(self.db,'catalog',0,self.data,20,10)
+        cards=source.linked(self.db,[self.card['id'],99999])
+        self.assertEqual(len(cards),1)
+        self.assertEqual(cards[0]['name'],self.card['name'])
+        self.assertNotIn('quotes',cards[0])

@@ -1,3 +1,4 @@
+import { challenges } from "./challenge_routes.js";
 import { reference, searchCards, validate } from "./cards.js";
 import { execFile } from "node:child_process";
 import express from "express";
@@ -86,6 +87,13 @@ export function createApp(file) {
     res.json(list(imported, realClub));
   });
   app.use(express.json({ limit: "128kb" }));
+  challenges(
+    app,
+    file,
+    save,
+    () => list(imported, realClub),
+    () => list(demo, club),
+  );
   app.use("/api", (req, res, next) => {
     check([undefined, "demo", "fc27"].includes(req.query.catalog));
     const real = req.query.catalog === "fc27";

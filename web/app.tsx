@@ -1,3 +1,4 @@
+import Challenges from "./Challenges";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./app.css";
@@ -74,7 +75,7 @@ function Workspace({
     }
   }
   useEffect(() => {
-    if (catalog !== "cards")
+    if (catalog !== "cards" && catalog !== "challenges")
       run(async () => set(await request<Player[]>("players")));
   }, []);
   function update(id: number, owned: boolean, locked = false) {
@@ -85,18 +86,32 @@ function Workspace({
   const header = (
     <header>
       <b>◈ FUT Assistant</b>
+      <button
+        aria-pressed={catalog === "challenges"}
+        onClick={() => switchTo("challenges")}
+      >
+        Challenges
+      </button>
       <select
         aria-label="Catalog"
         disabled={busy}
         value={catalog}
         onChange={(e) => switchTo(e.target.value)}
       >
+        <option value="challenges">Challenges</option>
         <option value="cards">FC 27 · Card search</option>
         <option value="demo">Demo · Synthetic</option>
         <option value="fc27">FC 27 · Imported</option>
       </select>
     </header>
   );
+  if (catalog === "challenges")
+    return (
+      <>
+        {header}
+        <Challenges />
+      </>
+    );
   if (catalog === "cards")
     return (
       <>
@@ -505,7 +520,7 @@ function CardSearch() {
           <div>
             <small>Estimated free budget</small>
             <b>~{result.remaining} left</b>
-            <small>{result.attempts} attempts this phase</small>
+            <small>{result.attempts} logged attempts</small>
           </div>
         )}
       </div>

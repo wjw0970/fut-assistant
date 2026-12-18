@@ -45,3 +45,9 @@ HANDOVER.md records the Phase 4 review. Offline npm test passed 14/14 and SQLite
 Separated local reference data from synthetic examples. The public build and tests use only project-generated fixtures. No club, API response cache or credentials are included. Earlier entries describe the private pilot.
 
 Release checks passed on an isolated export with npm ci, the production build, four Python tests and ten Node tests. Updated Express and csv-parse to resolve dependency advisories. npm audit reported zero known vulnerabilities.
+
+## Phase 5 source verification
+Two metered calls on 18 December returned 47 live groups and the Marquee Matchups detail. Both contained four segments with text rules and rewards. Formation and player counts for these segments were absent. No personal inventory endpoint found.
+
+## Phase 5 implementation
+Added local challenge browsing, manual group and copy imports, extended CSV metadata, guarded planning and an explicit cached list refresh. Two new HTTP 200 responses, no player scan. Production build, six Python tests and fourteen Node tests passed. Restarted on port 3000. Local jsdom verified the cached group, four segments, 23 text conditions and required size inputs. Fictional segments produced drafts. No personal club solution, chemistry or EA compliance verified.

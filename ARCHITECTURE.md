@@ -7,3 +7,7 @@ GET /api/cards?q=...&offset=0 returns 24 local results sorted by rating and prov
 api/store.py owns the separate data/club.json.sqlite file. Requests are reserved in an immediate transaction, including failed attempts. One fixed-host Node subprocess handles the outbound request with redirects disabled. HTTP 429 triggers a persistent cooldown with no automatic retry. Pages are cached before normalization so a failed import can replay locally. Cards and job offsets commit together. Newer provider card_id observations win, EA IDs remain optional. The synthetic fallback uses local IDs. Neither ID namespace implies membership of any club.
 
 The web server cannot start a sync. No API keys are stored in SQLite. See [sync plan](SYNC.md) for limits and operating assumptions.
+
+## Phase 5
+
+api/challenge_source.py reads the private SQLite list snapshot and exact provider IDs. Express invokes it locally. GET /api/challenges combines provider groups, manual definitions and a fictional fixture. POST /api/challenges/manual and /links under the same prefix store separate .manual and .links files next to club.json. POST /api/challenges/solve resolves the current group and inventory server-side. The planner returns a provisional single-segment result with cost, exclusions and warnings. See [challenge semantics](CHALLENGES.md).

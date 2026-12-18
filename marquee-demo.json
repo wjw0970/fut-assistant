@@ -1,0 +1,43 @@
+{
+  "id": "weekly-demo",
+  "name": "Marquee Matchups · fictional practice",
+  "rewards": ["Practice pack"],
+  "challenges": [
+    {
+      "id": "north",
+      "name": "Northern derby",
+      "size": 11,
+      "formation": "4-4-2",
+      "rewards": ["Practice pack"],
+      "rules": [
+        { "field": "league", "op": "min", "value": 2, "values": ["Pacific"] },
+        { "field": "league", "mode": "distinct", "op": "min", "value": 3 },
+        { "field": "chemistry", "op": "min", "value": 14 }
+      ]
+    },
+    {
+      "id": "south",
+      "name": "Southern cup",
+      "size": 11,
+      "formation": "4-3-3",
+      "rules": [{ "field": "league", "mode": "same", "op": "max", "value": 5 }]
+    },
+    {
+      "id": "east",
+      "name": "Eastern rivals",
+      "size": 11,
+      "rules": [
+        { "field": "league", "mode": "distinct", "op": "exact", "value": 5 }
+      ]
+    },
+    {
+      "id": "west",
+      "name": "Western final",
+      "size": 11,
+      "rules": [
+        { "field": "rating", "op": "min", "value": 75 },
+        { "field": "chemistry", "op": "min", "value": 22 }
+      ]
+    }
+  ]
+}

@@ -29,3 +29,8 @@
 - [x] Prepare external technical handover with offline verification and release risks.
 - [x] Separate public fixtures from private research inputs and document the offline build.
 - [x] Verify independent install, production build, 14 automated tests and dependency audit.
+- [x] Verify live DataFluxor list and detail coverage, including missing fields.
+- [x] Phase 5 challenge model, manual JSON import, cached provider groups and fictional practice.
+- [x] Link physical inventory copies, preserve locks and minimize draft purchase costs under supported conditions.
+- [x] Run offline tests and smoke-test the cached Marquee Matchups interface.
+- [ ] Verify formation and chemistry rules and optimize all segments without reusing inventory copies.

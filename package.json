@@ -3,13 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc && esbuild web/app.tsx --bundle --minify --outdir=dist && cp web/index.html demo-catalog.csv dist/",
+    "build": "tsc && esbuild web/app.tsx --bundle --minify --outdir=dist && cp web/index.html demo-catalog.csv marquee-demo.json dist/",
     "start": "node api/server.js",
     "test": "python3 -B -m unittest discover -s tests && node --test tests/*.test.js",
     "seed": "node api/seed.js",
     "pretest": "npm run build",
     "sample:fc27": "python3 -B api/store.py sample",
-    "incremental:fc27": "python3 -B api/store.py incremental"
+    "incremental:fc27": "python3 -B api/store.py incremental",
+    "sync:challenges": "python3 -B api/challenge_source.py refresh"
   },
   "dependencies": {
     "csv-parse": "7.0.3",

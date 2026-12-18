@@ -41,7 +41,9 @@ def reserve(db, query):
         count, last, blocked = db.execute(
             'SELECT count(*),max(started),max(blocked) FROM requests').fetchone()
         now = time.time()
-        if count >= min(PHASE_CAP, START_BALANCE):
+        sbc_count = db.execute("SELECT count(*) FROM requests WHERE query LIKE 'sbcs%'").fetchone()[0]
+        phase_count = sbc_count if query.startswith('sbcs') else count-sbc_count
+        if phase_count >= PHASE_CAP or count >= START_BALANCE:
             raise ValueError('Request budget exhausted')
         if now < max(blocked or 0, (last or 0) + 2.1):
             raise ValueError('Rate limit active. No request sent.')
@@ -58,7 +60,7 @@ def transport(query):
 
 
 def page(db, params, send=transport, since=0):
-    query = urlencode(sorted(params.items()))
+    query = params if isinstance(params,str) else urlencode(sorted(params.items()))
     hit = db.execute('SELECT payload,fetched FROM pages WHERE query=? AND fetched>=?',
                      (query, since)).fetchone()
     if hit:
@@ -73,7 +75,12 @@ def page(db, params, send=transport, since=0):
         db.execute('UPDATE requests SET status=?,blocked=? WHERE id=?',
                    (status,blocked,attempt))
     data = result.get('data')
-    if status != 200 or not isinstance(data,dict) or not isinstance(data.get('cards'),list):
+    field, kind = ('cards', list)
+    if query.startswith('sbcs?'):
+        field = 'sbcs'
+    elif query.startswith('sbcs/'):
+        field, kind = 'sbc', dict
+    if status != 200 or not isinstance(data,dict) or not isinstance(data.get(field),kind):
         raise ValueError('Provider response rejected, HTTP '+str(status))
     with db:
         db.execute('INSERT OR REPLACE INTO pages VALUES(?,?,?)',

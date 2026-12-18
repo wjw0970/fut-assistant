@@ -14,16 +14,31 @@ export function mergeCatalog(csv, current) {
   } catch {
     check(false, "Malformed player CSV");
   }
+  const fields = JSON.stringify(rows.shift());
+  const extended = header + ",club,nation,rarity,quality";
   check(
-    rows.length > 1 &&
-      JSON.stringify(rows.shift()) === JSON.stringify(header.split(",")),
+    rows.length &&
+      [header, extended].some((h) => fields === JSON.stringify(h.split(","))),
     "Expected " + header + " and player rows",
   );
   const cards = new Map(current.map((p) => [p.id, p])),
     seen = new Set();
   for (const [
     i,
-    [key, name, position, league, rating, price, itemScore, source],
+    [
+      key,
+      name,
+      position,
+      league,
+      rating,
+      price,
+      itemScore,
+      source,
+      club,
+      nation,
+      rarity,
+      quality,
+    ],
   ] of rows.entries()) {
     const id = Number(key);
     const valid = (x, min, max) =>
@@ -47,6 +62,12 @@ export function mergeCatalog(csv, current) {
       !cards.has(id) || cards.get(id).name === name,
       "ID belongs to another player at record " + (i + 2),
     );
+    if (club !== undefined)
+      check(
+        [club, nation, rarity].every((x) => x.length > 0 && x.length <= 100) &&
+          ["Gold", "Silver", "Bronze"].includes(quality),
+        "Invalid challenge metadata",
+      );
     seen.add(id);
     cards.set(id, {
       id,
@@ -57,6 +78,7 @@ export function mergeCatalog(csv, current) {
       price: +price,
       itemScore: itemScore ? +itemScore : null,
       source,
+      ...(club === undefined ? {} : { club, nation, rarity, quality }),
     });
   }
   check(cards.size <= 30000, "Maximum 30,000 cards");
