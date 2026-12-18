@@ -1,0 +1,47 @@
+# 2026-12-18 — Phase 1
+
+Implemented local React and Express app with 96 synthetic players, 24 demo club cards, CSV merge, lock protection and exact minimum-cost selection under an unverified arithmetic-average rule.
+
+npm test passed all three tests including strict UI compilation, live HTTP persistence and jsdom interaction with the built bundle. npm start served the root locally. The default 11-card target of 82 returned 129,350 synthetic coins. No real-browser visual check or hosted GitHub Actions run yet.
+
+Next session should check whether port 3000 is already serving the app before starting a second instance. See TASKS.md for follow-up.
+
+## Phase 1 acceptance
+Port 3000 was free. npm test passed 3/3. Started with npm start. Live jsdom rendered 96 rows and solved 11 at 82 for 129,350. macOS open succeeded. Browser pixels were not inspected.
+
+## FC 27 data
+Reviewed the EA public ratings directory. No bulk feed permission established. Implemented local CSV merge, separate ownership and provenance. Catalog HTTP test passed including invalid batches and lock retention.
+
+## Solver
+EA confirms additive Streamlined targets. Implemented optimization over supplied final scores. Traditional calculation is a community estimate. Three rules tests passed including exhaustive selection at seven targets.
+
+## Phase 2 UI and acceptance
+Added overview metrics, sorting, separate catalogs, imports and mode-specific solver controls. npm test passed 7/7 including an isolated DOM import through an Item Score solution. Restarted via npm start. Live assets, example and FC 27 endpoint returned HTTP 200. Demo traditional estimate returned 11 players at 82 for 100,200 mock coins. Reopened the default browser. No pixel inspection or hosted CI. No live club mutations. See RESEARCH.md for unresolved rounding and source permissions.
+
+## Phase 3 research
+Compared official, third-party and GitHub sources. DataFluxor allows product use under terms but requires a key for live data. No open bulk export verified. Selected three manually researched item records for local testing.
+
+## Phase 3 implementation and acceptance
+Default card search reads three manually researched item facts from api/reference.json. Optional DataFluxor refresh implemented and exercised with offline responses only. npm test passed 9/9. Restarted via npm start on port 3000. Live jsdom searches using all three unaccented names returned one card each, matching their reference IDs. No price quotes, credentials, accounts, subscriptions or saved club changes. No authenticated verification or browser pixel inspection. Source matrix and remaining work are in SOURCES.md and TASKS.md.
+
+## Free access setup
+Opened official FUT Data and signup pages. Verified Git exclusions and owner-only local key file. All 10 tests passed, including offline one-request validation. Waiting for user confirmation of a configured FUT key before a live call. No purchase or live requests.
+
+## Live validation
+One authorized DataFluxor search matched Marcus Thuram Gold ST, with the expected ID and rating. Console and PC quotes both had positive prices and parseable timestamps. No retries or snapshot changes. Quota balance and quote freshness were not checked. Git exclusion and file mode 0600 confirmed.
+
+## Phase 4 storage
+DataFluxor reported 21,883 default cards. One 100-card sample, three name filters and one overlapping added_since page produced 110 distinct versions. Rate gate blocked an early invocation before transmission. No full download started.
+
+## Phase 4 verification
+Inclusive count 23,498. Six HTTP 200 responses total, estimated 993 left. SQLite integrity check passed. npm test passed 4 Python and 10 Node tests. Restarted npm start. Live jsdom loaded local pages 1 and 2 and found 2 Álvarez, 5 Thuram and 3 Čech versions without increasing request count. No club writes, full scan, provider balance lookup or price-only calls. See SYNC.md for approval options and caching limitations.
+
+## Handover
+HANDOVER.md records the Phase 4 review. Offline npm test passed 14/14 and SQLite quick_check passed. No live requests or application code changes.
+
+
+## Phase 4 public release preparation
+
+Separated local reference data from synthetic examples. The public build and tests use only project-generated fixtures. No club, API response cache or credentials are included. Earlier entries describe the private pilot.
+
+Release checks passed on an isolated export with npm ci, the production build, four Python tests and ten Node tests. Updated Express and csv-parse to resolve dependency advisories. npm audit reported zero known vulnerabilities.

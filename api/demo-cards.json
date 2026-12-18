@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Kai Vale",
+    "position": "GK",
+    "league": "Pacific",
+    "rating": 68,
+    "club": "Demo Club",
+    "nation": "Demo",
+    "version": "Synthetic",
+    "playStyles": null,
+    "attributes": {
+      "DIV": 68,
+      "HAN": 68,
+      "KIC": 68,
+      "REF": 68,
+      "SPD": 68,
+      "POS": 68
+    },
+    "source": "https://github.com/wjw0970/fut-assistant"
+  },
+  {
+    "id": 2,
+    "name": "Leo Vale",
+    "position": "CB",
+    "league": "Atlantic",
+    "rating": 85,
+    "club": "Demo Club",
+    "nation": "Demo",
+    "version": "Synthetic",
+    "playStyles": null,
+    "attributes": {
+      "PAC": 85,
+      "SHO": 85,
+      "PAS": 85,
+      "DRI": 85,
+      "DEF": 85,
+      "PHY": 85
+    },
+    "source": "https://github.com/wjw0970/fut-assistant"
+  },
+  {
+    "id": 3,
+    "name": "Ari Vale",
+    "position": "LB",
+    "league": "Alpine",
+    "rating": 78,
+    "club": "Demo Club",
+    "nation": "Demo",
+    "version": "Synthetic",
+    "playStyles": null,
+    "attributes": {
+      "PAC": 78,
+      "SHO": 78,
+      "PAS": 78,
+      "DRI": 78,
+      "DEF": 78,
+      "PHY": 78
+    },
+    "source": "https://github.com/wjw0970/fut-assistant"
+  }
+]

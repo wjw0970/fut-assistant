@@ -1,0 +1,28 @@
+.local/
+node_modules/
+dist/
+data/
+.DS_Store
+
+# Local secrets
+.env
+.env.*
+!.env.example
+__pycache__/
+
+# Private research and user imports
+/api/reference.json
+/fc27-example.csv
+*.csv
+!sample.csv
+!demo-catalog.csv
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.log
+.cache/
+coverage/
+.venv/

@@ -1,0 +1,28 @@
+{
+  "name": "fut-assistant",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && esbuild web/app.tsx --bundle --minify --outdir=dist && cp web/index.html demo-catalog.csv dist/",
+    "start": "node api/server.js",
+    "test": "python3 -B -m unittest discover -s tests && node --test tests/*.test.js",
+    "seed": "node api/seed.js",
+    "pretest": "npm run build",
+    "sample:fc27": "python3 -B api/store.py sample",
+    "incremental:fc27": "python3 -B api/store.py incremental"
+  },
+  "dependencies": {
+    "csv-parse": "7.0.3",
+    "express": "4.22.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.33",
+    "@types/react-dom": "18.3.7",
+    "esbuild": "0.25.12",
+    "jsdom": "24.1.3",
+    "prettier": "3.5.3",
+    "typescript": "5.7.3"
+  }
+}

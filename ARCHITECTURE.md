@@ -1,0 +1,9 @@
+# Local architecture
+
+## Phase 4 SQLite search
+
+GET /api/cards?q=...&offset=0 returns 24 local results sorted by rating and provider ID, matching count, stored count, last import, default remote count and estimated budget. Express invokes a short-lived Python standard-library SQLite reader in read-only mode. Accent-folded search terms are precomputed. A substring scan is sufficient at sample size. Benchmark the full catalog before adding indexes or a persistent worker. Without a populated DB, the prior snapshot or synthetic samples are available.
+
+api/store.py owns the separate data/club.json.sqlite file. Requests are reserved in an immediate transaction, including failed attempts. One fixed-host Node subprocess handles the outbound request with redirects disabled. HTTP 429 triggers a persistent cooldown with no automatic retry. Pages are cached before normalization so a failed import can replay locally. Cards and job offsets commit together. Newer provider card_id observations win, EA IDs remain optional. The synthetic fallback uses local IDs. Neither ID namespace implies membership of any club.
+
+The web server cannot start a sync. No API keys are stored in SQLite. See [sync plan](SYNC.md) for limits and operating assumptions.

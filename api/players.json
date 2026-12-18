@@ -1,0 +1,770 @@
+[
+  {
+    "id": 1,
+    "name": "Kai Vale",
+    "rating": 68,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 300
+  },
+  {
+    "id": 2,
+    "name": "Leo Vale",
+    "rating": 85,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 15400
+  },
+  {
+    "id": 3,
+    "name": "Ari Vale",
+    "rating": 78,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 6600
+  },
+  {
+    "id": 4,
+    "name": "Noa Vale",
+    "rating": 71,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 2700
+  },
+  {
+    "id": 5,
+    "name": "Max Vale",
+    "rating": 88,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 20850
+  },
+  {
+    "id": 6,
+    "name": "Sol Vale",
+    "rating": 81,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 9950
+  },
+  {
+    "id": 7,
+    "name": "Rio Vale",
+    "rating": 74,
+    "position": "CAM",
+    "league": "Atlantic",
+    "price": 3950
+  },
+  {
+    "id": 8,
+    "name": "Luca Vale",
+    "rating": 91,
+    "position": "LW",
+    "league": "Alpine",
+    "price": 27200
+  },
+  {
+    "id": 9,
+    "name": "Kai Hart",
+    "rating": 84,
+    "position": "RW",
+    "league": "Nordic",
+    "price": 14200
+  },
+  {
+    "id": 10,
+    "name": "Leo Hart",
+    "rating": 77,
+    "position": "ST",
+    "league": "Coastal",
+    "price": 6100
+  },
+  {
+    "id": 11,
+    "name": "Ari Hart",
+    "rating": 70,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 850
+  },
+  {
+    "id": 12,
+    "name": "Noa Hart",
+    "rating": 87,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 19350
+  },
+  {
+    "id": 13,
+    "name": "Max Hart",
+    "rating": 80,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 9150
+  },
+  {
+    "id": 14,
+    "name": "Sol Hart",
+    "rating": 73,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 1800
+  },
+  {
+    "id": 15,
+    "name": "Rio Hart",
+    "rating": 90,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 25400
+  },
+  {
+    "id": 16,
+    "name": "Luca Hart",
+    "rating": 83,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 13100
+  },
+  {
+    "id": 17,
+    "name": "Kai Stone",
+    "rating": 76,
+    "position": "CAM",
+    "league": "Atlantic",
+    "price": 3650
+  },
+  {
+    "id": 18,
+    "name": "Leo Stone",
+    "rating": 69,
+    "position": "LW",
+    "league": "Alpine",
+    "price": 1150
+  },
+  {
+    "id": 19,
+    "name": "Ari Stone",
+    "rating": 86,
+    "position": "RW",
+    "league": "Nordic",
+    "price": 17950
+  },
+  {
+    "id": 20,
+    "name": "Noa Stone",
+    "rating": 79,
+    "position": "ST",
+    "league": "Coastal",
+    "price": 6400
+  },
+  {
+    "id": 21,
+    "name": "Max Stone",
+    "rating": 72,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 1800
+  },
+  {
+    "id": 22,
+    "name": "Sol Stone",
+    "rating": 89,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 23700
+  },
+  {
+    "id": 23,
+    "name": "Rio Stone",
+    "rating": 82,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 12100
+  },
+  {
+    "id": 24,
+    "name": "Luca Stone",
+    "rating": 75,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 3350
+  },
+  {
+    "id": 25,
+    "name": "Kai Sato",
+    "rating": 68,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 1550
+  },
+  {
+    "id": 26,
+    "name": "Leo Sato",
+    "rating": 85,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 16650
+  },
+  {
+    "id": 27,
+    "name": "Ari Sato",
+    "rating": 78,
+    "position": "CAM",
+    "league": "Atlantic",
+    "price": 5800
+  },
+  {
+    "id": 28,
+    "name": "Noa Sato",
+    "rating": 71,
+    "position": "LW",
+    "league": "Alpine",
+    "price": 1900
+  },
+  {
+    "id": 29,
+    "name": "Max Sato",
+    "rating": 88,
+    "position": "RW",
+    "league": "Nordic",
+    "price": 22100
+  },
+  {
+    "id": 30,
+    "name": "Sol Sato",
+    "rating": 81,
+    "position": "ST",
+    "league": "Coastal",
+    "price": 9150
+  },
+  {
+    "id": 31,
+    "name": "Rio Sato",
+    "rating": 74,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 3150
+  },
+  {
+    "id": 32,
+    "name": "Luca Sato",
+    "rating": 91,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 28450
+  },
+  {
+    "id": 33,
+    "name": "Kai Reed",
+    "rating": 84,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 13400
+  },
+  {
+    "id": 34,
+    "name": "Leo Reed",
+    "rating": 77,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 5300
+  },
+  {
+    "id": 35,
+    "name": "Ari Reed",
+    "rating": 70,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 2100
+  },
+  {
+    "id": 36,
+    "name": "Noa Reed",
+    "rating": 87,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 18550
+  },
+  {
+    "id": 37,
+    "name": "Max Reed",
+    "rating": 80,
+    "position": "CAM",
+    "league": "Atlantic",
+    "price": 8350
+  },
+  {
+    "id": 38,
+    "name": "Sol Reed",
+    "rating": 73,
+    "position": "LW",
+    "league": "Alpine",
+    "price": 3050
+  },
+  {
+    "id": 39,
+    "name": "Rio Reed",
+    "rating": 90,
+    "position": "RW",
+    "league": "Nordic",
+    "price": 24600
+  },
+  {
+    "id": 40,
+    "name": "Luca Reed",
+    "rating": 83,
+    "position": "ST",
+    "league": "Coastal",
+    "price": 12300
+  },
+  {
+    "id": 41,
+    "name": "Kai Lake",
+    "rating": 76,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 4900
+  },
+  {
+    "id": 42,
+    "name": "Leo Lake",
+    "rating": 69,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 350
+  },
+  {
+    "id": 43,
+    "name": "Ari Lake",
+    "rating": 86,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 17150
+  },
+  {
+    "id": 44,
+    "name": "Noa Lake",
+    "rating": 79,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 7650
+  },
+  {
+    "id": 45,
+    "name": "Max Lake",
+    "rating": 72,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 3050
+  },
+  {
+    "id": 46,
+    "name": "Sol Lake",
+    "rating": 89,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 22900
+  },
+  {
+    "id": 47,
+    "name": "Rio Lake",
+    "rating": 82,
+    "position": "CAM",
+    "league": "Atlantic",
+    "price": 11300
+  },
+  {
+    "id": 48,
+    "name": "Luca Lake",
+    "rating": 75,
+    "position": "LW",
+    "league": "Alpine",
+    "price": 4600
+  },
+  {
+    "id": 49,
+    "name": "Kai Park",
+    "rating": 68,
+    "position": "RW",
+    "league": "Nordic",
+    "price": 750
+  },
+  {
+    "id": 50,
+    "name": "Leo Park",
+    "rating": 85,
+    "position": "ST",
+    "league": "Coastal",
+    "price": 15850
+  },
+  {
+    "id": 51,
+    "name": "Ari Park",
+    "rating": 78,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 7050
+  },
+  {
+    "id": 52,
+    "name": "Noa Park",
+    "rating": 71,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 1100
+  },
+  {
+    "id": 53,
+    "name": "Max Park",
+    "rating": 88,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 21300
+  },
+  {
+    "id": 54,
+    "name": "Sol Park",
+    "rating": 81,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 10400
+  },
+  {
+    "id": 55,
+    "name": "Rio Park",
+    "rating": 74,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 2350
+  },
+  {
+    "id": 56,
+    "name": "Luca Park",
+    "rating": 91,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 27650
+  },
+  {
+    "id": 57,
+    "name": "Kai Gray",
+    "rating": 84,
+    "position": "CAM",
+    "league": "Atlantic",
+    "price": 14650
+  },
+  {
+    "id": 58,
+    "name": "Leo Gray",
+    "rating": 77,
+    "position": "LW",
+    "league": "Alpine",
+    "price": 4500
+  },
+  {
+    "id": 59,
+    "name": "Ari Gray",
+    "rating": 70,
+    "position": "RW",
+    "league": "Nordic",
+    "price": 1300
+  },
+  {
+    "id": 60,
+    "name": "Noa Gray",
+    "rating": 87,
+    "position": "ST",
+    "league": "Coastal",
+    "price": 19800
+  },
+  {
+    "id": 61,
+    "name": "Max Gray",
+    "rating": 80,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 7550
+  },
+  {
+    "id": 62,
+    "name": "Sol Gray",
+    "rating": 73,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 2250
+  },
+  {
+    "id": 63,
+    "name": "Rio Gray",
+    "rating": 90,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 25850
+  },
+  {
+    "id": 64,
+    "name": "Luca Gray",
+    "rating": 83,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 13550
+  },
+  {
+    "id": 65,
+    "name": "Kai Moon",
+    "rating": 76,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 4100
+  },
+  {
+    "id": 66,
+    "name": "Leo Moon",
+    "rating": 69,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 1600
+  },
+  {
+    "id": 67,
+    "name": "Ari Moon",
+    "rating": 86,
+    "position": "CAM",
+    "league": "Atlantic",
+    "price": 18400
+  },
+  {
+    "id": 68,
+    "name": "Noa Moon",
+    "rating": 79,
+    "position": "LW",
+    "league": "Alpine",
+    "price": 6850
+  },
+  {
+    "id": 69,
+    "name": "Max Moon",
+    "rating": 72,
+    "position": "RW",
+    "league": "Nordic",
+    "price": 2250
+  },
+  {
+    "id": 70,
+    "name": "Sol Moon",
+    "rating": 89,
+    "position": "ST",
+    "league": "Coastal",
+    "price": 24150
+  },
+  {
+    "id": 71,
+    "name": "Rio Moon",
+    "rating": 82,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 10500
+  },
+  {
+    "id": 72,
+    "name": "Luca Moon",
+    "rating": 75,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 3800
+  },
+  {
+    "id": 73,
+    "name": "Kai Cruz",
+    "rating": 68,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 2000
+  },
+  {
+    "id": 74,
+    "name": "Leo Cruz",
+    "rating": 85,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 15050
+  },
+  {
+    "id": 75,
+    "name": "Ari Cruz",
+    "rating": 78,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 6250
+  },
+  {
+    "id": 76,
+    "name": "Noa Cruz",
+    "rating": 71,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 2350
+  },
+  {
+    "id": 77,
+    "name": "Max Cruz",
+    "rating": 88,
+    "position": "CAM",
+    "league": "Atlantic",
+    "price": 20500
+  },
+  {
+    "id": 78,
+    "name": "Sol Cruz",
+    "rating": 81,
+    "position": "LW",
+    "league": "Alpine",
+    "price": 9600
+  },
+  {
+    "id": 79,
+    "name": "Rio Cruz",
+    "rating": 74,
+    "position": "RW",
+    "league": "Nordic",
+    "price": 3600
+  },
+  {
+    "id": 80,
+    "name": "Luca Cruz",
+    "rating": 91,
+    "position": "ST",
+    "league": "Coastal",
+    "price": 26850
+  },
+  {
+    "id": 81,
+    "name": "Kai Frost",
+    "rating": 84,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 13850
+  },
+  {
+    "id": 82,
+    "name": "Leo Frost",
+    "rating": 77,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 5750
+  },
+  {
+    "id": 83,
+    "name": "Ari Frost",
+    "rating": 70,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 500
+  },
+  {
+    "id": 84,
+    "name": "Noa Frost",
+    "rating": 87,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 19000
+  },
+  {
+    "id": 85,
+    "name": "Max Frost",
+    "rating": 80,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 8800
+  },
+  {
+    "id": 86,
+    "name": "Sol Frost",
+    "rating": 73,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 3500
+  },
+  {
+    "id": 87,
+    "name": "Rio Frost",
+    "rating": 90,
+    "position": "CAM",
+    "league": "Atlantic",
+    "price": 25050
+  },
+  {
+    "id": 88,
+    "name": "Luca Frost",
+    "rating": 83,
+    "position": "LW",
+    "league": "Alpine",
+    "price": 12750
+  },
+  {
+    "id": 89,
+    "name": "Kai Rios",
+    "rating": 76,
+    "position": "RW",
+    "league": "Nordic",
+    "price": 5350
+  },
+  {
+    "id": 90,
+    "name": "Leo Rios",
+    "rating": 69,
+    "position": "ST",
+    "league": "Coastal",
+    "price": 800
+  },
+  {
+    "id": 91,
+    "name": "Ari Rios",
+    "rating": 86,
+    "position": "GK",
+    "league": "Pacific",
+    "price": 17600
+  },
+  {
+    "id": 92,
+    "name": "Noa Rios",
+    "rating": 79,
+    "position": "CB",
+    "league": "Atlantic",
+    "price": 8100
+  },
+  {
+    "id": 93,
+    "name": "Max Rios",
+    "rating": 72,
+    "position": "LB",
+    "league": "Alpine",
+    "price": 1450
+  },
+  {
+    "id": 94,
+    "name": "Sol Rios",
+    "rating": 89,
+    "position": "RB",
+    "league": "Nordic",
+    "price": 23350
+  },
+  {
+    "id": 95,
+    "name": "Rio Rios",
+    "rating": 82,
+    "position": "CM",
+    "league": "Coastal",
+    "price": 11750
+  },
+  {
+    "id": 96,
+    "name": "Luca Rios",
+    "rating": 75,
+    "position": "CDM",
+    "league": "Pacific",
+    "price": 3000
+  }
+]
