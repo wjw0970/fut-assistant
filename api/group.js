@@ -70,6 +70,8 @@ function evaluate(c, slots, lineup) {
       slot: slots[i],
       id: p.id,
       name: p.name,
+      rating: p.rating,
+      version: p.version ?? p.rarity,
       copy: p.copy,
       owned: p.owned,
       tradeable: p.tradeable,
@@ -87,7 +89,10 @@ export function solveGroup(
   budget = { ms: 1200, steps: 180000 },
 ) {
   const start = performance.now();
-  check(group.challenges.length === 4, "Select a four-segment group");
+  check(
+    [1, 4].includes(group.challenges.length),
+    "Select one or four segments",
+  );
   check(slots && typeof slots === "object" && typeof buy === "boolean");
   const usable = players.filter(
     (p) =>

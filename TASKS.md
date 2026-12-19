@@ -37,3 +37,11 @@
 - [x] Implement four-squad search, physical reservations, copy CSV merge and FC 27 chemistry fixtures.
 - [x] Test full workflow and replay private cached rule shapes offline with synthetic inventory.
 - [ ] Verify real inventory results, weekly formation slots, rounding and special chemistry exceptions in game.
+
+## Phase 7
+
+- [x] Research inventory paths, add batch preview, preserve versions and physical copies, and test beyond 500 links.
+- [x] Add optional offline OCR and a reviewed owned-only single challenge with game comparison.
+- [x] Smoke-test the built app in isolated Chrome on loopback.
+- [ ] Review authorized inventory data or calibrate on two cropped pages. Reconcile full counts, flags and protections.
+- [ ] Confirm an active challenge, exact rules and slots. Compare a real draft against game rating, individual chemistry and eligibility. Fix discrepancies before four-squad validation.

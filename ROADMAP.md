@@ -1,5 +1,8 @@
 # Roadmap
 
+[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending.
+
+
 The product goal is to finish daily and weekly Challenge SBCs using owned inventory with minimal additional spend.
 
 ## Delivered

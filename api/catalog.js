@@ -24,6 +24,9 @@ export function mergeCatalog(csv, current) {
       ),
     "Expected " + header + " and player rows",
   );
+  return mergeRows(rows, current);
+}
+export function mergeRows(rows, current) {
   const cards = new Map(current.map((p) => [p.id, p])),
     seen = new Set();
   for (const [
@@ -83,6 +86,7 @@ export function mergeCatalog(csv, current) {
           identity.length <= 100,
         "Invalid alternate positions, chemistry type or identity",
       );
+    check(!cards.get(id)?.version, "Reviewed inventory ID already in use");
     seen.add(id);
     cards.set(id, {
       id,

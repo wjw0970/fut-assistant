@@ -15,3 +15,7 @@ api/challenge_source.py reads the private SQLite list snapshot and exact provide
 ## Phase 6
 
 The group route uses the same local imported club and copy links as the single planner. api/group.js runs synchronous bounded branch-and-bound over four squads. api/chemistry.js evaluates eligible assignments. POST /api/challenges/copies merges reviewed copy CSV metadata before adding ownership. No provider calls are made by either route. See [model and limits](PHASE6.md).
+
+## Phase 7
+
+GET /api/challenges/template.csv exposes the reviewed header. POST /api/challenges/batch validates CSV through api/batch.js and the shared catalog parser, previews counts and revalidates on commit=true. The three local files are written synchronously in catalog, link, ownership order. Use one writer at a time. POST /api/challenges/validate takes groupId, id, reviewed=true and slots keyed by segment ID. It selects one current segment for the bounded group engine, checks expiry and uses owned stock only. Basic drafts remain separate. Browser comparisons are transient. api/recognize.swift is an optional offline tool independent of Node startup. See [Phase 7](PHASE7.md).

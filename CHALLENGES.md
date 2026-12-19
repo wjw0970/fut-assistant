@@ -1,5 +1,8 @@
 # Individual challenge planning
 
+[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending.
+
+
 For four-squad planning, see [Phase 6](PHASE6.md). The standalone Solve Challenge action retains the following Phase 5 semantics.
 
 ## Data source and limits
@@ -52,7 +55,7 @@ Use Bronze, Silver or Gold for quality. The original eight-column header remains
 
 Optionally add providerId from the local SQLite DataFluxor card ID, not an EA ID. The planner checks accent-folded name, rating and position, then reads provider club, nation and league. This cannot prove version identity. Verify the version before linking. Optional club, nation, rarity, quality and identity can enrich copy records. Use a consistent identity across versions of the same player. No IDs are joined implicitly.
 
-Copy IDs are unique across the file. Link import merges by copy, rejects reassignment and preserves existing locks. The local card lock overrides every copy. Removing ownership makes linked copies inactive. A linked card's records replace its implicit single copy. There is no copy deletion or unlock editor yet. Back up local data before changes. Maximum 500 linked copies and 128 KiB JSON per request.
+Copy IDs are unique across the file. Link import merges by copy, rejects reassignment and preserves existing locks. The local card lock overrides every copy. Removing ownership makes linked copies inactive. A linked card's records replace its implicit single copy. There is no copy deletion or unlock editor yet. Back up local data before changes. Maximum 30,000 linked copies and 128 KiB JSON per request.
 
 ## Draft semantics
 

@@ -1,5 +1,8 @@
 # FUT Assistant
 
+[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending.
+
+
 Local, single-user squad planner. This project is not endorsed by or affiliated with EA or its licensors.
 
 ## Phase 6 · Solve all four Marquee Matchups

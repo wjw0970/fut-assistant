@@ -405,3 +405,19 @@ header button {
 .squad h4 {
   margin: 20px 0 8px;
 }
+.sbc input[aria-label="Game slots"] {
+  width: 100%;
+  margin-top: 8px;
+}
+.sbc label:has(input[aria-label="Game slots"]) {
+  display: block;
+}
+.sbc .segment details {
+  margin-top: 18px;
+}
+.sbc section article {
+  overflow-wrap: anywhere;
+}
+.sbc section article input {
+  margin-top: 10px;
+}

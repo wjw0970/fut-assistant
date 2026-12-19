@@ -1,5 +1,8 @@
 # Phase 6 · Four-squad planning
 
+[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending.
+
+
 Open **Challenges**, select a four-part group and use **Solve All Challenges**. The planner uses FC 27 imported inventory. The fictional practice group has a separate 44-item training pool for this action. Individual drafts still use the Phase 5 planner and do not reserve items.
 
 ## Inventory workflow
@@ -21,7 +24,7 @@ id,copy,tradeable,locked
 2,item-c,false,true
 ```
 
-Stable copy IDs are unique across the club. Reusing an ID updates that copy. Missing rows never remove stock. The first explicit link replaces the implicit copy, so include every physical copy of each changed card. Card-level and copy-level locks take precedence. To retire spent copies, merge them as locked. Locks are sticky on import. Back up the local data directory before changes. CSV rows are validated before writes. Link metadata and ownership are separate atomic file writes, not a single crash-safe transaction. The current ceiling is 500 linked copies and 128 KiB per JSON request. Existing local catalogs, ownership CSV and [JSON links](CHALLENGES.md) still work. Links accept alternates as a position array and chemType as a string.
+Stable copy IDs are unique across the club. Reusing an ID updates that copy. Missing rows never remove stock. The first explicit link replaces the implicit copy, so include every physical copy of each changed card. Card-level and copy-level locks take precedence. To retire spent copies, merge them as locked. Locks are sticky on import. Back up the local data directory before changes. CSV rows are validated before writes. Link metadata and ownership are separate atomic file writes, not a single crash-safe transaction. The current ceiling is 30,000 linked copies and 128 KiB per JSON request. Existing local catalogs, ownership CSV and [JSON links](CHALLENGES.md) still work. Links accept alternates as a position array and chemType as a string.
 
 3. Use one identity per footballer across versions. Without it the planner compares accent-folded names. Use consistent club, league, nation and rarity labels. Catalog prices are user estimates in coins. The solver never substitutes an unknown price with zero. Leave purchases disabled for owned-only planning. Enabling purchases permits a new purchase of an unlocked, unowned listed card for each squad where selected. Each purchase is charged separately. The model does not assume additional copies of owned cards can be bought.
 4. Confirm slots against the game. Choose a template or enter ordered position codes. If the feed omits size the group solver requires 11 explicit slots per segment. For exceptions upload a reviewed manual group with size and a slots array on each segment. Manual slots take precedence. Templates are examples, not verified provider formations.
@@ -57,4 +60,4 @@ All responses carry verified=false. Review requirements, prices, slots and ident
 
 [EA's access rules](https://help.ea.com/en/articles/ea-sports-fc/fc-rules/) and [Web and Companion guidance](https://help.ea.com/en/articles/ea-sports-fc/early-web-and-companion-app-start/) describe official clients. No supported third-party personal inventory endpoint or direct inventory CSV export was verified. [EA's account data download](https://help.ea.com/en/articles/ea-account/access-your-ea-account-data/) provides HTML, with no verified guarantee of complete FUT copies, version IDs, locks or tradeability. Do not upload an entire account archive.
 
-Prefer a user-authorized export transformed locally into the two CSV formats. After initial setup, merge only changed items. Cropped user-provided screenshots could assist transcription, but overlapping pages, card variants, hidden IDs and ambiguous tradeability require review. Screenshot recognition is a future option. No extension, session access, packet inspection or OCR service is used.
+Prefer a user-authorized export transformed locally into the two CSV formats. After initial setup, merge only changed items. Cropped user-provided screenshots could assist transcription, but overlapping pages, card variants, hidden IDs and ambiguous tradeability require review. Phase 7 adds optional local text transcription. No extension, session access, packet inspection or OCR service is used.

@@ -141,7 +141,7 @@ export function challenges(app, file, save, club, demo, addOwned) {
           locked: Boolean(old?.locked || row.locked),
         });
       }
-      check(existing.size <= 500, "Maximum 500 linked copies");
+      check(existing.size <= 30000, "Maximum 30,000 linked copies");
       // Stage metadata first. A new copy remains inactive until its card is owned.
       save(file + ".links", [...existing.values()]);
       addOwned(rows.map((x) => x.localId));
@@ -181,18 +181,39 @@ export function challenges(app, file, save, club, demo, addOwned) {
         existing.set(l.copy, { ...l, locked: old?.locked || l.locked });
       }
       const links = [...existing.values()];
-      check(links.length <= 500);
+      check(links.length <= 30000);
       await pool(links);
       save(file + ".links", links);
       res.json({ copies: links.length });
     }),
   );
   app.post(
-    "/api/challenges/solve-all",
+    ["/api/challenges/solve-all", "/api/challenges/validate"],
     wrap(async (req, res) => {
       const { groupId, slots, buy } = req.body;
       const group = (await groups()).groups.find((g) => g.id === groupId);
       check(group, "Unknown group");
+      if (req.path.endsWith("/validate")) {
+        const c = group.challenges.find((x) => x.id === req.body.id);
+        check(
+          c &&
+            group.id !== "fixture" &&
+            !buy &&
+            req.body.reviewed === true &&
+            c.rules.length,
+          "Confirm the challenge rules and use owned inventory",
+        );
+        const shape = slots?.[c.id];
+        check(
+          Array.isArray(shape) &&
+            shape.length > 0 &&
+            shape.length <= 11 &&
+            (!c.slots || JSON.stringify(c.slots) === JSON.stringify(shape)),
+          "Confirm the actual slots",
+        );
+        group.challenges = [{ ...c, size: c.size ?? shape.length }];
+      } else
+        check(group.challenges.length === 4, "Select a four-segment group");
       check(
         ![group, ...group.challenges].some(
           (x) => x.expiresAt && Date.parse(x.expiresAt) <= Date.now(),
@@ -205,7 +226,7 @@ export function challenges(app, file, save, club, demo, addOwned) {
           : await pool(read(".links", []));
       check(
         players.length,
-        "No FC 27 inventory. Import a catalog and ownership CSV first.",
+        "No FC 27 inventory. Import a reviewed inventory CSV first.",
       );
       res.json(solveGroup(group, players, { slots, buy }));
     }),

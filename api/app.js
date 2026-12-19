@@ -1,3 +1,4 @@
+import { prepareBatch, batchHeader } from "./batch.js";
 import { challenges } from "./challenge_routes.js";
 import { reference, searchCards, validate } from "./cards.js";
 import { execFile } from "node:child_process";
@@ -86,6 +87,30 @@ export function createApp(file) {
     imported = next;
     res.json(list(imported, realClub));
   });
+  app.get("/api/challenges/template.csv", (req, res) =>
+    res.type("text/csv").send(batchHeader + "\n"),
+  );
+  app.post(
+    "/api/challenges/batch",
+    express.json({ limit: "10mb" }),
+    (req, res) => {
+      const path = file + ".links";
+      const staged = prepareBatch(
+        req.body.csv,
+        imported,
+        realClub,
+        existsSync(path) ? JSON.parse(readFileSync(path)) : [],
+      );
+      if (req.body.commit === true) {
+        save(catalogFile, staged.cards);
+        imported = staged.cards;
+        save(path, staged.links);
+        save(realFile, staged.membership);
+        realClub = staged.membership;
+      }
+      res.json(staged.summary);
+    },
+  );
   app.use(express.json({ limit: "128kb" }));
   challenges(
     app,
@@ -135,9 +160,16 @@ export function createApp(file) {
       importClub(req.body.csv, res.locals.club, res.locals.players),
     ),
   );
-  app.post("/api/solve", (req, res) =>
-    res.json(solve(res.locals.list(), req.body)),
-  );
+  app.post("/api/solve", (req, res) => {
+    const players = res.locals.list();
+    if (req.query.catalog === "fc27" && existsSync(file + ".links")) {
+      const locked = new Map();
+      for (const l of JSON.parse(readFileSync(file + ".links")))
+        locked.set(l.localId, (locked.get(l.localId) ?? true) && l.locked);
+      for (const p of players) if (locked.get(p.id)) p.locked = true;
+    }
+    res.json(solve(players, req.body));
+  });
   app.use(express.static("dist"));
   app.use((err, req, res, next) =>
     res.status(err.status || 500).json({

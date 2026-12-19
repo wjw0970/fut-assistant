@@ -121,7 +121,7 @@ async function setup(t) {
           : {},
       );
       const data = await res.json();
-      assert.equal(res.status, status, data.error);
+      assert.equal(res.status, status, data?.error);
       return data;
     }
     return { api, url };
@@ -246,4 +246,146 @@ test("one-file physical inventory merge and persisted solve-all respect both loc
   await next("import?catalog=fc27", { csv: "id,locked\n1,true" });
   await next("challenges/copies", { csv: rows });
   assert.equal((await next("challenges/solve-all", body)).status, "no-match");
+});
+
+import { batchHeader } from "../api/batch.js";
+const shape = "GK LB CB CB RB LM CM CM RM ST ST".split(" ");
+const batch = [
+  batchHeader,
+  ...shape.map((pos, i) =>
+    [
+      i + 1,
+      "Synthetic " + i,
+      pos,
+      "League",
+      80,
+      "Club",
+      "Nation",
+      "Rare",
+      "Gold",
+      "",
+      "standard",
+      "person" + i,
+      "Original",
+      "item" + i,
+      false,
+      i === 0,
+    ].join(","),
+  ),
+].join("\n");
+const extra =
+  "1,Synthetic 0,GK,League,80,Club,Nation,Rare,Gold,,standard,person0,Original,spare,true,false";
+const single = {
+  id: "one",
+  name: "Synthetic test",
+  challenges: [
+    {
+      id: "a",
+      name: "One",
+      size: 11,
+      rules: [
+        { field: "chemistry", op: "exact", value: 33 },
+        { field: "rating", op: "min", value: 80 },
+      ],
+    },
+  ],
+};
+test("reviewed batch previews without writes, rejects conflicts and reserves exact versions after restart", async (t) => {
+  const start = await setup(t),
+    { api } = await start();
+  const merge = (csv, commit = true, status = 200) =>
+    api("challenges/batch", { csv, commit }, status);
+  assert.equal((await merge(batch, false)).locked, 1);
+  assert.equal((await api("players?catalog=fc27")).length, 0);
+  await merge(batch + "\n" + extra.replace("Original", "Promo"), true, 400);
+  await merge(batch + "\n" + extra.replace("spare", "item0"), true, 400);
+  await merge(batch);
+  assert.equal(
+    (await merge(batch.replace("false,true", "false,false"))).locked,
+    1,
+  );
+  await merge(batch.replace("Original", "Promo"), true, 400);
+  await merge(batch.replace("item0,false", "item0,true"), true, 400);
+  const group = await api("challenges/manual", single);
+  const body = {
+    groupId: group.id,
+    id: "a",
+    slots: { a: shape },
+    reviewed: true,
+  };
+  const path = "challenges/validate";
+  for (const patch of [
+    { reviewed: false },
+    { buy: true },
+    { slots: { a: ["GK"] } },
+  ])
+    await api(path, { ...body, ...patch }, 400);
+  assert.equal((await api(path, body)).status, "no-match");
+  assert.equal(await api("solve?catalog=fc27", { size: 11, target: 1 }), null);
+  const many = Array.from({ length: 510 }, (_, i) =>
+    extra.replace("spare", "other" + i).replace("true,false", "true,true"),
+  );
+  const csv = [batchHeader, extra, ...many].join("\n");
+  assert.equal((await merge(csv)).added, 511);
+  assert.equal((await merge(csv)).added, 0);
+  const { api: again } = await start();
+  const result = await again(path, body);
+  assert.equal(result.verified, false);
+  assert.equal(result.coins, 0);
+  const squad = result.squads[0];
+  assert.equal(squad.items[0].copy, "spare");
+  assert.equal(squad.items[0].version, "Original");
+  assert.equal(squad.rating, 80);
+  assert.equal(squad.chemistry, 33);
+  await again("import?catalog=fc27", { csv: "id,locked\n1,true" });
+  assert.equal((await again(path, body)).status, "no-match");
+});
+test("built review UI imports copies and flags a game mismatch", async (t) => {
+  const start = await setup(t),
+    { url, api } = await start();
+  await api("challenges/manual", single);
+  const dom = await JSDOM.fromURL(url, {
+    resources: "usable",
+    runScripts: "dangerously",
+    beforeParse(w) {
+      w.fetch = (p, o) => fetch(new URL(p, url), o);
+    },
+  });
+  t.after(() => dom.window.close());
+  const w = dom.window,
+    d = w.document,
+    find = (s) => d.querySelector(s);
+  async function until(fn) {
+    for (let i = 0; i < 150; i++) {
+      if (fn()) return;
+      await delay(25);
+    }
+    assert.fail("UI timeout " + d.body.textContent.slice(-500));
+  }
+  await until(() => find("header button"));
+  find("header button").click();
+  await until(() => find(".segment"));
+  const input = find('[aria-label="Preview inventory"]');
+  Object.defineProperty(input, "files", {
+    value: [{ text: async () => batch + "\n" + extra }],
+  });
+  input.dispatchEvent(new w.Event("change", { bubbles: true }));
+  await until(() => find("section article button"));
+  find("section article button").click();
+  await until(() => d.body.textContent.includes("Saved · 12"));
+  const slots = find('[aria-label="Game slots"]');
+  Object.getOwnPropertyDescriptor(
+    w.HTMLInputElement.prototype,
+    "value",
+  ).set.call(slots, shape.join(" "));
+  slots.dispatchEvent(new w.Event("input", { bubbles: true }));
+  await delay(25);
+  find(".segment input[type=checkbox]").click();
+  await delay(25);
+  find(".segment button").click();
+  await until(() => find('[aria-label="Game eligibility"]'));
+  const eligibility = find('[aria-label="Game eligibility"]');
+  eligibility.value = "no";
+  eligibility.dispatchEvent(new w.Event("change", { bubbles: true }));
+  await until(() => d.body.textContent.includes("Mismatch · eligibility"));
 });
