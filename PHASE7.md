@@ -4,9 +4,21 @@
 
 Automatic Web App import is blocked pending documented EA authorization. A logged-in tab, a user click, read-only operation and local storage do not grant permission. No Chrome integration, automatic Import My Club or Sync My Club controls, EA login, scraping or private network calls are implemented. Screenshots are a fallback only.
 
+### FC Community API and owned players
+
+[EA's Community API guide](https://help.ea.com/en/articles/ea-sports-fc/community-api/) confirms an official account connection for FUTBIN, FUT.GG and FUTWIZ. Only approved partners can use it. FUT Assistant has no such approval. [GG Club](https://www.fut.gg/gg-club/) and [FUTWIZ Sync](https://www.futwiz.com/futwiz-sync) describe importing into their own services. I could not verify a documented inventory export or developer interface from any of the three that permits this app to read the resulting copies. The review covered public documentation only. Signed-in features and actual response fields remain unverified.
+
+Resume direct import when EA grants this project access or a partner documents an authorized handoff. Before writing any club data, verify the following against the source schema and an authorized sample.
+
+- Establish current ownership per physical copy, including duplicate versions. Check location coverage and complete pagination against source counts. A catalog match or past collection entry cannot prove current possession.
+- Confirm how the source distinguishes loans, concepts and temporary-use cards. Exclude all three before merging owned copies. Hold ambiguous records out, even if tradeable. Do not infer permanent ownership from a missing expiry or loan count.
+- Confirm that repeat imports preserve copy and version IDs and existing locks. Verify that exclusions and partial results cannot retire omitted copies.
+
+The existing reviewed CSV workflow trusts supplied labels. It discards new concepts and can retain loan and time-limited rows for reconciliation. Only explicitly eligible, unlocked copies can enter owned challenge drafts. This does not verify ownership or implement direct import.
+
 ### Evidence and limits
 
-- [EA FC rules](https://help.ea.com/en/articles/ea-sports-fc/fc-rules/) limit access to official clients and advise avoiding third-party apps and browser extensions. The [EA User Agreement](https://tos.ea.com/legalapp/WEBTERMS/US/en/PC) includes game information collection in its definition of unauthorized third-party programs. I found no published exemption for local read-only inventory access or supported FC 27 club API. Check applicable regional terms and obtain documented authorization before integration.
+- [EA FC rules](https://help.ea.com/en/articles/ea-sports-fc/fc-rules/) limit game access to official clients and advise avoiding third-party apps and browser extensions. The [EA User Agreement](https://tos.ea.com/legalapp/WEBTERMS/US/en/PC) includes game information collection in its definition of unauthorized third-party programs. I found no published exemption for local read-only Web App extraction.
 - [EA account data](https://help.ea.com/en/articles/ea-account/access-your-ea-account-data/) offers a download but does not document a complete per-copy FUT ledger or eligibility flags. Keep the archive private. A player catalog cannot establish ownership.
 - [EasySBC](https://www.easysbc.io/club-import-tutorial) documents starting an import, opening the Web App and signing in there. It does not establish the internal transport or EA approval. [MyClub.gg](https://chromewebstore.google.com/detail/myclubgg-fut-club-import/digkkcgmdgclnmlaieeebimmmpbamgep) describes extension-driven enumeration across locations, repeat imports and upload to its account. That upload conflicts with local-only storage.
 - The public [FUT Trade Enhancer club module](https://github.com/ckalgos/fut-trade-enhancer/blob/main/app/services/club.js) collects club results through Web App internals and offers CSV export. This historical implementation is evidence of a technique, with no guarantee of FC 27 compatibility or permission. No third-party code was installed or run.

@@ -1,6 +1,8 @@
 # FUT Assistant
 
-[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending. Automatic EA sync is blocked pending authorization. Imported owned drafts now require an explicit physical copy marked eligible. Older files without eligibility need review.
+[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending. Imported owned drafts require an explicit physical copy marked eligible. Older files without eligibility need review.
+
+**Direct Club Import is blocked.** EA restricts its Community API to approved partners. We could not verify an authorized export that supplies current ownership and distinguishes loans, concepts and temporary-use cards. See the [acquisition review](PHASE7.md#fc-community-api-and-owned-players).
 
 
 Local, single-user squad planner. This project is not endorsed by or affiliated with EA or its licensors.

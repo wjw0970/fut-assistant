@@ -48,4 +48,5 @@
 - [x] Verify local Phase 7 build, loopback assets and blank inventory template for UAT.
 - [ ] Recheck GitHub Actions after Phase 7 publication. Only the preceding main commit was published at UAT setup.
 - [x] Reassess acquisition and implement local file reconciliation, explicit removal and eligibility gating. OCR is fallback only.
-- [ ] Automatic club import is blocked pending supported EA access. Validate an authorized local table when available.
+- [x] Review the FC Community API and approved partners for screenshot-free acquisition. No supported handoff to this project verified.
+- [ ] Direct Club Import is blocked pending EA approval or a documented partner export. Verify current ownership, stable copy IDs, coverage and loan, concept and temporary-use exclusions before merging. See [Phase 7](PHASE7.md#fc-community-api-and-owned-players).

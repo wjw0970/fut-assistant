@@ -66,3 +66,9 @@ Local main was clean at ab84bee before this handoff. GitHub main still pointed t
 ## Phase 7 acquisition revision
 
 Reviewed EA terms, Chrome documentation, vendor workflows and public club export code. No authorized, complete read-only integration verified. No extension or EA access. Implemented local reviewed file reconciliation with preview revision checks, duplicate quantities, explicit retirement, lock retention and eligibility gates. Root npm test passed 6 Python and 24 Node tests including isolated HTTP, restart and DOM cases. Restarted npm start on loopback and verified built assets and template header. No provider calls, real inventory, browser pixel check or game validation.
+
+## 2026-12-19 — Phase 7 direct Club Import review
+
+Git fetch succeeded. Clean main matched origin/main at b87d4c6, the reviewed file reconciliation and eligibility milestone. EA documents a partner-only FC Community API. No authorized downstream inventory source with verifiable ownership and exclusions was found for this project. [Phase 7](PHASE7.md#fc-community-api-and-owned-players) records the evidence and checks needed to resume. Direct import and real single-challenge validation remain open.
+
+Documentation only. Root npm test passed the build, 6 Python and 24 Node tests with loopback access after the sandbox run failed. Existing fixtures exercise supplied eligibility labels. No signed-in access, live club reads or writes, screenshots or real exclusion checks. No server changes.
