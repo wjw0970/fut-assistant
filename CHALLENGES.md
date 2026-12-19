@@ -44,12 +44,12 @@ id,name,position,league,rating,price,itemScore,source,club,nation,rarity,quality
 2,Leo Vale,CB,Atlantic,85,900,,Demo,West,South,Rare,Gold
 ```
 
-Use Bronze, Silver or Gold for quality. The original eight-column header remains valid. A catalog refresh replaces those rows, so retain extra columns where needed. Import membership separately using id,locked. Inventory links are optional JSON. The following represents two physical copies of owned local ID 1.
+Use Bronze, Silver or Gold for quality. The original eight-column header remains valid. A catalog refresh replaces those rows, so retain extra columns where needed. Import membership separately using id,locked. Owned SBC drafts require explicit physical links marked eligible. Use the Phase 7 reviewed file for new clubs or legacy JSON for earlier catalogs. The following represents two physical copies of owned local ID 1.
 
 ```json
 {"items":[
-  {"localId":1,"copy":"one","locked":true,"tradeable":true},
-  {"localId":1,"copy":"two","locked":false,"tradeable":false}
+  {"localId":1,"copy":"one","eligibility":"eligible","locked":true,"tradeable":true},
+  {"localId":1,"copy":"two","eligibility":"eligible","locked":false,"tradeable":false}
 ]}
 ```
 

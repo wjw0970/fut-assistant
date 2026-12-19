@@ -1,6 +1,6 @@
 # Phase 6 · Four-squad planning
 
-[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending.
+[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending. Automatic EA sync is blocked pending authorization. Imported owned drafts now require an explicit physical copy marked eligible. Older files without eligibility need review.
 
 
 Open **Challenges**, select a four-part group and use **Solve All Challenges**. The planner uses FC 27 imported inventory. The fictional practice group has a separate 44-item training pool for this action. Individual drafts still use the Phase 5 planner and do not reserve items.
@@ -18,10 +18,10 @@ id,name,position,league,rating,price,itemScore,source,club,nation,rarity,quality
 2. Under **Challenges → Import inventory or challenges**, upload a reviewed UTF-8 copy CSV. This merges ownership and physical copies in one action. Here the first card has two copies.
 
 ```csv
-id,copy,tradeable,locked
-1,item-a,false,false
-1,item-b,true,false
-2,item-c,false,true
+id,copy,tradeable,locked,eligibility
+1,item-a,false,false,eligible
+1,item-b,true,false,eligible
+2,item-c,false,true,eligible
 ```
 
 Stable copy IDs are unique across the club. Reusing an ID updates that copy. Missing rows never remove stock. The first explicit link replaces the implicit copy, so include every physical copy of each changed card. Card-level and copy-level locks take precedence. To retire spent copies, merge them as locked. Locks are sticky on import. Back up the local data directory before changes. CSV rows are validated before writes. Link metadata and ownership are separate atomic file writes, not a single crash-safe transaction. The current ceiling is 30,000 linked copies and 128 KiB per JSON request. Existing local catalogs, ownership CSV and [JSON links](CHALLENGES.md) still work. Links accept alternates as a position array and chemType as a string.

@@ -1,4 +1,5 @@
-import { prepareBatch, batchHeader } from "./batch.js";
+import { createHash } from "node:crypto";
+import { prepareBatch, batchHeader, usable } from "./batch.js";
 import { challenges } from "./challenge_routes.js";
 import { reference, searchCards, validate } from "./cards.js";
 import { execFile } from "node:child_process";
@@ -95,13 +96,16 @@ export function createApp(file) {
     express.json({ limit: "10mb" }),
     (req, res) => {
       const path = file + ".links";
-      const staged = prepareBatch(
-        req.body.csv,
-        imported,
-        realClub,
-        existsSync(path) ? JSON.parse(readFileSync(path)) : [],
-      );
+      const links = existsSync(path) ? JSON.parse(readFileSync(path)) : [];
+      const staged = prepareBatch(req.body.csv, imported, realClub, links);
+      staged.summary.revision = createHash("sha256")
+        .update(JSON.stringify([req.body.csv, imported, realClub, links]))
+        .digest("hex");
       if (req.body.commit === true) {
+        check(
+          req.body.revision === staged.summary.revision,
+          "Inventory or file changed. Preview again.",
+        );
         save(catalogFile, staged.cards);
         imported = staged.cards;
         save(path, staged.links);
@@ -162,11 +166,11 @@ export function createApp(file) {
   );
   app.post("/api/solve", (req, res) => {
     const players = res.locals.list();
-    if (req.query.catalog === "fc27" && existsSync(file + ".links")) {
-      const locked = new Map();
-      for (const l of JSON.parse(readFileSync(file + ".links")))
-        locked.set(l.localId, (locked.get(l.localId) ?? true) && l.locked);
-      for (const p of players) if (locked.get(p.id)) p.locked = true;
+    if (req.query.catalog === "fc27") {
+      const path = file + ".links";
+      const links = existsSync(path) ? JSON.parse(readFileSync(path)) : [];
+      const available = new Set(links.filter(usable).map((l) => l.localId));
+      for (const p of players) if (!available.has(p.id)) p.locked = true;
     }
     res.json(solve(players, req.body));
   });

@@ -134,7 +134,13 @@ test("manual import, expiry, copy locks and minimum spend persist across restart
     "id,name,position,league,rating,price,itemScore,source,club,nation,rarity,quality\n1,A,ST,L1,80,200,,Demo,East,N1,Rare,Gold\n2,B,GK,L2,80,500,,Demo,South,N2,Base,Gold\n3,C,GK,L3,80,300,,Demo,North,N3,Base,Gold";
   await api("catalog", { csv });
   await api("import?catalog=fc27", { csv: "id,locked\n1,false" });
-  const item = { copy: "a", localId: 1, locked: false, tradeable: false };
+  const item = {
+    eligibility: "eligible",
+    copy: "a",
+    localId: 1,
+    locked: false,
+    tradeable: false,
+  };
   await api("challenges/links", { items: [item] });
   await api("challenges/links", { items: [item, item] }, 400);
   const group = await api("challenges/manual", base);
@@ -226,14 +232,18 @@ test("one-file physical inventory merge and persisted solve-all respect both loc
   });
   const body = { groupId: group.id };
   const rows =
-    "id,copy,tradeable,locked\n1,a,false,false\n1,b,false,false\n1,c,false,false\n1,d,true,true";
-  await api("challenges/copies", { csv: rows + "\n2,bad,true,false" }, 400);
+    "id,copy,tradeable,locked,eligibility\n1,a,false,false,eligible\n1,b,false,false,eligible\n1,c,false,false,eligible\n1,d,true,true,eligible";
+  await api(
+    "challenges/copies",
+    { csv: rows + "\n2,bad,true,false,eligible" },
+    400,
+  );
   await api("challenges/copies", { csv: rows });
   await api("challenges/copies", {
     csv: rows.replace("true,true", "true,false"),
   });
   assert.equal((await api("challenges/solve-all", body)).status, "no-match");
-  await api("challenges/copies", { csv: rows + "\n1,e,false,false" });
+  await api("challenges/copies", { csv: rows + "\n1,e,false,false,eligible" });
   const { api: next } = await start();
   const r = await next("challenges/solve-all", body);
   assert.equal(r.status, "optimal");
@@ -270,11 +280,12 @@ const batch = [
       "item" + i,
       false,
       i === 0,
+      "eligible",
     ].join(","),
   ),
 ].join("\n");
 const extra =
-  "1,Synthetic 0,GK,League,80,Club,Nation,Rare,Gold,,standard,person0,Original,spare,true,false";
+  "1,Synthetic 0,GK,League,80,Club,Nation,Rare,Gold,,standard,person0,Original,spare,true,false,eligible";
 const single = {
   id: "one",
   name: "Synthetic test",
@@ -293,8 +304,11 @@ const single = {
 test("reviewed batch previews without writes, rejects conflicts and reserves exact versions after restart", async (t) => {
   const start = await setup(t),
     { api } = await start();
-  const merge = (csv, commit = true, status = 200) =>
-    api("challenges/batch", { csv, commit }, status);
+  const merge = async (csv, commit = true, status = 200) => {
+    const report = await api("challenges/batch", { csv }, status);
+    if (!commit || status !== 200) return report;
+    return api("challenges/batch", { csv, commit, revision: report.revision });
+  };
   assert.equal((await merge(batch, false)).locked, 1);
   assert.equal((await api("players?catalog=fc27")).length, 0);
   await merge(batch + "\n" + extra.replace("Original", "Promo"), true, 400);
@@ -371,6 +385,8 @@ test("built review UI imports copies and flags a game mismatch", async (t) => {
   });
   input.dispatchEvent(new w.Event("change", { bubbles: true }));
   await until(() => find("section article button"));
+  assert.match(d.body.textContent, /12 new · 0 retire/);
+  assert.match(d.body.textContent, /ID 1 × 2/);
   find("section article button").click();
   await until(() => d.body.textContent.includes("Saved · 12"));
   const slots = find('[aria-label="Game slots"]');
@@ -388,4 +404,94 @@ test("built review UI imports copies and flags a game mismatch", async (t) => {
   eligibility.value = "no";
   eligibility.dispatchEvent(new w.Event("change", { bubbles: true }));
   await until(() => d.body.textContent.includes("Mismatch · eligibility"));
+});
+
+test("local reconciliation holds unknowns, excludes unusable items and retires only explicit IDs", async (t) => {
+  const start = await setup(t);
+  const { api } = await start();
+  const route = "challenges/batch";
+  async function apply(csv) {
+    const preview = await api(route, { csv });
+    const saved = await api(route, {
+      csv,
+      commit: true,
+      revision: preview.revision,
+    });
+    assert.deepEqual(saved, preview);
+    return saved;
+  }
+  const row = (id, status) =>
+    extra.replace("spare", id).replace("eligible", status);
+  const csv = [
+    batchHeader,
+    ...["loan", "concept", "time-limited", "ineligible", "unknown", ""].map(
+      (s, i) => row("copy" + i, s),
+    ),
+  ].join("\n");
+  const initial = await apply(csv);
+  assert.deepEqual(initial.review, ["copy4", "copy5"]);
+  assert.equal(initial.excluded.length, 4);
+  assert.equal(initial.total, 5);
+  const group = await api("challenges/manual", {
+    id: "test",
+    name: "Synthetic",
+    challenges: [
+      {
+        id: "one",
+        name: "One",
+        size: 1,
+        rules: [{ field: "chemistry", op: "min", value: 0 }],
+      },
+    ],
+  });
+  const body = {
+    groupId: group.id,
+    id: "one",
+    slots: { one: ["GK"] },
+    reviewed: true,
+  };
+  const validate = "challenges/validate";
+  assert.equal((await api(validate, body)).status, "no-match");
+  assert.equal(await api("solve?catalog=fc27", { size: 1, target: 1 }), null);
+  const partial = batchHeader + "\n" + extra;
+  const before = await api(route, { csv: partial });
+  assert.equal(before.missing.length, 5);
+  assert.deepEqual(before.duplicates, [[1, 6]]);
+  assert.deepEqual((await apply(partial)).addedIds, ["spare"]);
+  await api(
+    route,
+    { csv: partial, commit: true, revision: before.revision },
+    400,
+  );
+  assert.equal((await apply(partial)).added, 0);
+  assert.equal((await api(validate, body)).squads[0].items[0].copy, "spare");
+  const retired = partial.replace("false,eligible", "false,removed");
+  assert.deepEqual((await apply(retired)).removed, ["spare"]);
+  assert.equal((await apply(retired)).total, 5);
+  await api(route, { csv: partial }, 400);
+  await api(route, { csv: retired.replace("spare", "bad") }, 400);
+  const { api: again } = await start();
+  assert.equal((await again(validate, body)).status, "no-match");
+  await again("import?catalog=fc27", { csv: "id,locked\n1,true" });
+  const allGone = csv
+    .split("\n")
+    .filter((line) => !line.endsWith(",concept"))
+    .map((line, i) =>
+      i ? line.slice(0, line.lastIndexOf(",") + 1) + "removed" : line,
+    )
+    .join("\n");
+  const report = await again(route, { csv: allGone });
+  assert.equal(report.removed.length, 5);
+  await again(route, { csv: allGone, commit: true, revision: report.revision });
+  assert.equal((await again("players?catalog=fc27"))[0].owned, false);
+  const replacement = partial.replace("spare", "replacement");
+  const latest = await again(route, { csv: replacement });
+  assert.equal(latest.locked, 1);
+  await again(route, {
+    csv: replacement,
+    commit: true,
+    revision: latest.revision,
+  });
+  assert.equal((await again("players?catalog=fc27"))[0].locked, true);
+  assert.equal((await again(validate, body)).status, "no-match");
 });

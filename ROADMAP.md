@@ -18,7 +18,8 @@ The product goal is to finish daily and weekly Challenge SBCs using owned invent
 ## Next milestone — validate a real club
 
 - Compare an authorized inventory sample and actual formations against in-game chemistry, eligibility, rating and spend.
-- Add reviewed inventory reconciliation, lock editing and consumed-copy retirement. Evaluate local screenshot transcription only with user-provided samples.
+- Local CSV reconciliation, eligibility review and explicit retirement are implemented. Validate against an authorized inventory-only file. OCR remains an optional fallback.
+- Automatic Import My Club and Sync My Club are blocked until EA documents or authorizes credential-free access, stable IDs, eligibility and complete snapshot coverage. No extension work is scheduled. Lock editing remains open.
 - Improve difficult searches using stronger lower bounds and benchmark realistic club sizes. Keep price requests targeted and separately authorized.
 
 No full catalog scan, account automation or automatic EA submission is planned.

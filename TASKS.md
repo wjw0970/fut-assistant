@@ -45,3 +45,7 @@
 - [x] Smoke-test the built app in isolated Chrome on loopback.
 - [ ] Review authorized inventory data or calibrate on two cropped pages. Reconcile full counts, flags and protections.
 - [ ] Confirm an active challenge, exact rules and slots. Compare a real draft against game rating, individual chemistry and eligibility. Fix discrepancies before four-squad validation.
+- [x] Verify local Phase 7 build, loopback assets and blank inventory template for UAT.
+- [ ] Recheck GitHub Actions after Phase 7 publication. Only the preceding main commit was published at UAT setup.
+- [x] Reassess acquisition and implement local file reconciliation, explicit removal and eligibility gating. OCR is fallback only.
+- [ ] Automatic club import is blocked pending supported EA access. Validate an authorized local table when available.

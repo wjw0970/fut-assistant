@@ -3,7 +3,17 @@ import { check } from "./core.js";
 import { mergeRows } from "./catalog.js";
 
 export const batchHeader =
-  "id,name,position,league,rating,club,nation,rarity,quality,alternates,chemType,identity,version,copy,tradeable,locked";
+  "id,name,position,league,rating,club,nation,rarity,quality,alternates,chemType,identity,version,copy,tradeable,locked,eligibility";
+
+export const statuses = [
+  "eligible",
+  "loan",
+  "concept",
+  "time-limited",
+  "ineligible",
+  "unknown",
+];
+export const usable = (link) => link.eligibility === "eligible" && !link.locked;
 
 // Reuse catalog validation. Multiple rows for one version must agree on every field.
 export function prepareBatch(csv, current, owned, links) {
@@ -19,9 +29,11 @@ export function prepareBatch(csv, current, owned, links) {
   } catch {
     check(false, "Malformed inventory CSV");
   }
+  const header = JSON.stringify(rows.shift());
   check(
-    JSON.stringify(rows.shift()) === JSON.stringify(batchHeader.split(",")) &&
-      rows.length,
+    [batchHeader, batchHeader.replace(",eligibility", "")].some(
+      (h) => header === JSON.stringify(h.split(",")),
+    ) && rows.length,
     "Expected " + batchHeader + " and rows",
   );
   const versions = new Map(),
@@ -29,6 +41,10 @@ export function prepareBatch(csv, current, owned, links) {
     seen = new Set();
   const prior = new Map(current.map((p) => [p.id, p]));
   const membership = { ...owned };
+  const addedIds = [],
+    removed = [],
+    review = [],
+    excluded = [];
   let lockedCount = 0,
     tradeableCount = 0;
   for (const [i, row] of rows.entries()) {
@@ -49,7 +65,9 @@ export function prepareBatch(csv, current, owned, links) {
       copy,
       tradeable,
       locked,
+      status,
     ] = row;
+    const eligibility = status || "unknown";
     const where = " at row " + (i + 2);
     check(
       version &&
@@ -67,6 +85,25 @@ export function prepareBatch(csv, current, owned, links) {
         (old.localId === localId && old.tradeable === (tradeable === "true")),
       "Copy ID or tradeability conflict" + where,
     );
+    check(
+      statuses.includes(eligibility) || (eligibility === "removed" && old),
+      "Invalid eligibility or unknown removal" + where,
+    );
+    check(
+      old?.eligibility !== "removed" || eligibility === "removed",
+      "Retired copy ID" + where,
+    );
+    if (eligibility === "concept" && !old) {
+      excluded.push({ copy, eligibility });
+      continue;
+    }
+    if (eligibility === "removed") {
+      if (old.eligibility !== "removed") removed.push(copy);
+    } else {
+      if (!old) addedIds.push(copy);
+      if (eligibility === "unknown") review.push(copy);
+      else if (eligibility !== "eligible") excluded.push({ copy, eligibility });
+    }
     const record = [
       id,
       name,
@@ -96,10 +133,15 @@ export function prepareBatch(csv, current, owned, links) {
       localId,
       copy,
       tradeable: tradeable === "true",
-      locked: Boolean(old?.locked || locked === "true"),
+      eligibility,
+      locked: Boolean(
+        old?.locked ||
+          locked === "true" ||
+          (eligibility === "removed" && owned[localId]),
+      ),
     };
     copies.set(copy, item);
-    membership[localId] ??= false;
+    membership[localId] ??= prior.get(localId)?.retiredLock === true;
     if (item.locked || membership[localId]) lockedCount++;
     if (item.tradeable) tradeableCount++;
   }
@@ -120,6 +162,26 @@ export function prepareBatch(csv, current, owned, links) {
     } else prior.set(card.id, card);
   }
   check(prior.size <= 30000, "Maximum 30,000 cards");
+  const quantities = new Map();
+  const missing = [];
+  let total = 0;
+  for (const item of copies.values()) {
+    if (["removed", "concept"].includes(item.eligibility)) continue;
+    if (!seen.has(item.copy)) missing.push(item.copy);
+    quantities.set(item.localId, (quantities.get(item.localId) || 0) + 1);
+    total++;
+  }
+  for (const key of versions.keys()) {
+    const id = Number(key);
+    const card = prior.get(id);
+    if (!quantities.has(id)) {
+      if (membership[id]) prior.set(id, { ...card, retiredLock: true });
+      delete membership[id];
+    } else if (card.retiredLock) {
+      const { retiredLock, ...active } = card;
+      prior.set(id, active);
+    }
+  }
   return {
     cards: [...prior.values()],
     links: [...copies.values()],
@@ -127,10 +189,16 @@ export function prepareBatch(csv, current, owned, links) {
     summary: {
       versions: versions.size,
       rows: rows.length,
-      added: copies.size - links.length,
+      added: addedIds.length,
+      addedIds,
+      missing,
+      removed,
+      review,
+      excluded,
+      duplicates: [...quantities].filter(([, count]) => count > 1),
       locked: lockedCount,
       tradeable: tradeableCount,
-      total: copies.size,
+      total,
     },
   };
 }

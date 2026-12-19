@@ -1,3 +1,4 @@
+import { statuses } from "./batch.js";
 import { parse } from "csv-parse/sync";
 import { solveGroup, practice } from "./group.js";
 import { execFile } from "node:child_process";
@@ -14,10 +15,17 @@ function parseCopies(csv) {
     check(false, "Malformed inventory CSV");
   }
   check(
-    JSON.stringify(rows.shift()) === '["id","copy","tradeable","locked"]',
+    [
+      '["id","copy","tradeable","locked"]',
+      '["id","copy","tradeable","locked","eligibility"]',
+    ].includes(JSON.stringify(rows.shift())),
     "Expected id,copy,tradeable,locked",
   );
-  return rows.map(([id, copy, tradeable, locked]) => {
+  return rows.map(([id, copy, tradeable, locked, eligibility]) => {
+    check(
+      !eligibility || statuses.includes(eligibility),
+      "Invalid eligibility",
+    );
     check(
       /^[1-9]\d*$/.test(id) &&
         ["true", "false"].includes(tradeable) &&
@@ -25,6 +33,7 @@ function parseCopies(csv) {
       "Invalid ID or boolean",
     );
     return {
+      ...(eligibility && { eligibility }),
       localId: Number(id),
       copy,
       tradeable: tradeable === "true",
@@ -81,10 +90,16 @@ export function challenges(app, file, save, club, demo, addOwned) {
           Number(/marquee matchups/i.test(b.name)) -
           Number(/marquee matchups/i.test(a.name)),
       );
+    const active = read(".links", []).filter(
+      (l) => !["removed", "concept"].includes(l.eligibility),
+    );
     return {
       ...data,
       groups: [...live, ...read(".manual", []), fixture],
-      copies: read(".links", []).length,
+      copies: active.length,
+      review: active
+        .filter((l) => !l.eligibility || l.eligibility === "unknown")
+        .map((l) => l.copy),
     };
   }
   async function pool(links) {
@@ -96,10 +111,19 @@ export function challenges(app, file, save, club, demo, addOwned) {
       ...new Set(links.map((l) => l?.providerId).filter((v) => v != null)),
     ];
     check(ids.every(Number.isSafeInteger));
-    return inventory(
+    const pool = inventory(
       players,
       links,
       ids.length ? await local("linked", ids) : [],
+    );
+    // Keep blocked links through expansion so an implicit copy cannot replace them.
+    const allowed = new Set(
+      links.filter((l) => l.eligibility === "eligible").map((l) => l.copy),
+    );
+    return pool.map((p) =>
+      (p.owned && !allowed.has(p.copy)) || (!p.owned && p.version)
+        ? { ...p, locked: true }
+        : p,
     );
   }
   app.get(
@@ -130,6 +154,10 @@ export function challenges(app, file, save, club, demo, addOwned) {
       );
       for (const row of rows) {
         const old = existing.get(row.copy);
+        check(
+          !catalog.get(row.localId)?.version,
+          "Use reviewed batch for versioned copies",
+        );
         check(!old || old.localId === row.localId, "Copy already linked");
         check(
           catalog.has(row.localId) && /^[a-zA-Z0-9_-]{1,64}$/.test(row.copy),
@@ -170,6 +198,7 @@ export function challenges(app, file, save, club, demo, addOwned) {
         new Set(items.map((l) => l?.copy)).size === items.length,
         "Duplicate copy",
       );
+      const clubById = new Map(club().map((p) => [p.id, p]));
       for (const l of items) {
         check(l && typeof l === "object");
         const old = existing.get(l.copy);
@@ -178,7 +207,15 @@ export function challenges(app, file, save, club, demo, addOwned) {
             (old.localId === l.localId && old.providerId === l.providerId),
           "Copy already linked",
         );
-        existing.set(l.copy, { ...l, locked: old?.locked || l.locked });
+        check(
+          !clubById.get(l.localId)?.version,
+          "Use reviewed batch for versioned copies",
+        );
+        check(
+          l.eligibility === undefined || statuses.includes(l.eligibility),
+          "Invalid eligibility",
+        );
+        existing.set(l.copy, { ...old, ...l, locked: old?.locked || l.locked });
       }
       const links = [...existing.values()];
       check(links.length <= 30000);

@@ -58,3 +58,11 @@ Implemented a bounded joint planner, chemistry calculations, reviewed inventory 
 ## 2026-12-19 — Phase 7 started
 
 Researched official access and community imports. Added reviewed inventory CSV preview and merge, local Vision transcription, single-segment slot and chemistry planning and a game comparison form. Root build and 29 tests passed. Loopback Chrome loaded the updated controls and matching assets. Synthetic OCR worked outside the sandbox. No personal inventory, actual slots or EA observations available. No metered requests. See PHASE7.md and HANDOVER.md.
+
+## 2026-12-19 — Phase 7 UAT readiness
+
+Local main was clean at ab84bee before this handoff. GitHub main still pointed to ff6946d with successful Offline checks. No push run found for ab84bee. Root npm test passed 6 Python and 23 Node tests with loopback access after sandbox listener failures. Port 3000 was free. Started npm start on 127.0.0.1 and verified matching HTML, JS, CSS and the blank inventory CSV header. No provider calls or real imports. Awaiting cropped pages and an active single SBC. Real OCR coverage, game comparison and visual review remain open.
+
+## Phase 7 acquisition revision
+
+Reviewed EA terms, Chrome documentation, vendor workflows and public club export code. No authorized, complete read-only integration verified. No extension or EA access. Implemented local reviewed file reconciliation with preview revision checks, duplicate quantities, explicit retirement, lock retention and eligibility gates. Root npm test passed 6 Python and 24 Node tests including isolated HTTP, restart and DOM cases. Restarted npm start on loopback and verified built assets and template header. No provider calls, real inventory, browser pixel check or game validation.

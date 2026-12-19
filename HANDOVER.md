@@ -9,3 +9,7 @@ The one-file importer previews and merges physical items and versions. The owned
 Root npm test passed 6 Python and 23 Node tests including the build, a synthetic 522-copy restart case and a jsdom mismatch. npm start served matching assets on loopback. Isolated headless Chrome rendered the new controls and 48 groups including practice. No pixel review. Apple Vision recognized synthetic text outside the sandbox after a sandbox buffer allocation failure. Linux CI does not cover Vision.
 
 Next input is an authorized inventory-only table or two cropped player pages plus the active SBC pitch and conditions. Reconcile before merging. Compare the single draft in game before attempting the four-part group. Keep private materials under ignored data/ only.
+
+## Revised Phase 7 decision
+
+The acquisition decision in [Phase 7](PHASE7.md) supersedes the screenshot pilot above. Automatic Web App access is blocked pending EA authorization. Prefer an authorized inventory-only table. Use Challenges → Reconcile a local club file. Review eligibility and explicitly confirmed retirements before applying. OCR is fallback only. No real inventory or in-game comparison was used to validate this revision.

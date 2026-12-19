@@ -21,6 +21,7 @@ type Snapshot = {
   groups: Group[];
   updated?: string;
   copies: number;
+  review?: string[];
   health?: string;
   total?: number;
 };
@@ -282,6 +283,16 @@ export default function Challenges() {
               </button>
             ))}
           </div>
+          {!!data?.review?.length && (
+            <details>
+              <summary>
+                {data.review.length} linked copies need eligibility review
+              </summary>
+              <p style={{ overflowWrap: "anywhere" }}>
+                {data.review.join(", ")}
+              </p>
+            </details>
+          )}
           <Batch
             onSaved={async () => {
               await load();
@@ -292,8 +303,9 @@ export default function Challenges() {
             <summary>Import inventory or challenges</summary>
             <p>
               After importing your FC 27 catalog, merge owned copies using CSV
-              with header <code>id,copy,tradeable,locked</code>. Include every
-              copy of each changed card. Existing locks stay active.
+              with header <code>id,copy,tradeable,locked,eligibility</code>.
+              Include every copy of each changed card. Existing locks stay
+              active.
             </p>
             <label>
               Owned copies CSV
@@ -614,6 +626,13 @@ function Results({ draft }: { draft: GroupDraft }) {
   );
 }
 type Summary = {
+  revision: string;
+  addedIds: string[];
+  missing: string[];
+  removed: string[];
+  review: string[];
+  excluded: { copy: string; eligibility: string }[];
+  duplicates: [number, number][];
   versions: number;
   rows: number;
   added: number;
@@ -635,6 +654,7 @@ function Batch({ onSaved }: { onSaved: () => Promise<void> }) {
       const report = await request<Summary>("/batch", {
         csv: text,
         commit: !file,
+        revision: summary?.revision,
       });
       if (file) {
         set(text);
@@ -652,10 +672,12 @@ function Batch({ onSaved }: { onSaved: () => Promise<void> }) {
   }
   return (
     <article>
-      <h3>Import club in one file</h3>
+      <h3>Reconcile a local club file</h3>
       <p>
-        One row per physical copy. Check versions and locks before merging.
-        Missing rows stay active.
+        Use an authorized inventory CSV. No EA connection. Only copies marked
+        eligible can enter an owned draft. Use unknown when unsure. Omitted
+        copies stay active. Mark confirmed departures removed. Excluded statuses
+        are loan, concept, time-limited and ineligible.
       </p>
       <a href="/api/challenges/template.csv" download>
         Blank inventory CSV
@@ -674,11 +696,44 @@ function Batch({ onSaved }: { onSaved: () => Promise<void> }) {
       {summary && (
         <>
           <p>
-            {summary.rows} copies · {summary.versions} versions ·{" "}
-            {summary.locked} locked · {summary.tradeable} tradeable
+            {summary.rows} rows · {summary.versions} versions · {summary.locked}{" "}
+            locked · {summary.tradeable} tradeable
           </p>
+          <p>
+            {summary.review.length} need review · {summary.excluded.length}{" "}
+            excluded · {summary.missing.length} omitted and kept ·{" "}
+            {summary.removed.length} to retire
+          </p>
+          {(
+            [
+              ["Review eligibility", summary.review],
+              [
+                "Excluded",
+                summary.excluded.map(
+                  (x) => x.copy + " (" + x.eligibility + ")",
+                ),
+              ],
+              ["New copies", summary.addedIds],
+              ["Missing from file · kept", summary.missing],
+              ["Confirmed removals", summary.removed],
+              [
+                "Multiple copies after merge",
+                summary.duplicates.map(([id, n]) => "ID " + id + " × " + n),
+              ],
+            ] as [string, string[]][]
+          ).map(
+            ([label, ids]) =>
+              ids.length > 0 && (
+                <details key={label}>
+                  <summary>
+                    {label} ({ids.length})
+                  </summary>
+                  <p style={{ overflowWrap: "anywhere" }}>{ids.join(", ")}</p>
+                </details>
+              ),
+          )}
           <button disabled={busy} onClick={() => process()}>
-            Merge · {summary.added} new copies
+            Apply · {summary.added} new · {summary.removed.length} retire
           </button>
         </>
       )}

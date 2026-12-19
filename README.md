@@ -1,6 +1,6 @@
 # FUT Assistant
 
-[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending.
+[Phase 7 · Reviewed club import and single-challenge validation](PHASE7.md) is in progress. Real game results are pending. Automatic EA sync is blocked pending authorization. Imported owned drafts now require an explicit physical copy marked eligible. Older files without eligibility need review.
 
 
 Local, single-user squad planner. This project is not endorsed by or affiliated with EA or its licensors.

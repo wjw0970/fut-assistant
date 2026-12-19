@@ -74,6 +74,14 @@ test("built UI loads, filters and solves", async (t) => {
   );
   await upload("Import club CSV", "id,locked\n1,false");
   await until(() => doc.querySelector("tbody")?.textContent.includes("Lock"));
+  const reviewed = await fetch(url + "api/challenges/copies", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      csv: "id,copy,tradeable,locked,eligibility\n1,test,false,false,eligible",
+    }),
+  });
+  assert.equal(reviewed.status, 200);
   select("Calculation", "score");
   await until(() =>
     doc.querySelector("form button")?.textContent.includes("items"),
